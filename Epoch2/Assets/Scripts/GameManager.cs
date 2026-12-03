@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
         //SaveGame(); // debug only
 
         LoadGame();
+        defaultSave.highScore = currentSave.highScore; // load highscore
     }
 
     public void SaveGame() {
@@ -49,6 +50,10 @@ public class GameManager : MonoBehaviour
     }
 
     public void NewGame() {
+        if (currentSave.highScore < currentSave.score) {
+            defaultSave.highScore = currentSave.score;
+        }
+        
         currentSave = defaultSave;
         SaveGame();
     }
@@ -64,6 +69,7 @@ public class GameManager : MonoBehaviour
 
     public void CloseSettings() {
         settingsMenu.SetActive(false);
+        SaveGame();
     }
 
     public SaveData LoadGame() {
@@ -92,10 +98,16 @@ public struct SaveData {
     public string version;
     public bool tiltControls; // is tilt controls enabled
     public int fov;
+    public int highScore;
+    public int score;
+    public string level;
 
-    public SaveData(string Version, bool TiltControls, int FOV) {
+    public SaveData(string Version, bool TiltControls, int FOV, int HighScore, int Score, string Level) {
         version = Version;
         tiltControls = TiltControls;
         fov = FOV;
+        highScore = HighScore;
+        score = Score;
+        level = Level;
     } 
 }

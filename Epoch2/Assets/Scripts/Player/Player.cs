@@ -103,8 +103,6 @@ public class Player : MonoBehaviour
         if (GameManager.Singleton.gameState!=GameState.Running) return;
         GameManager.Singleton.gameState = GameState.Paused;
         PauseScreen.SetActive(true);
-
-        GameManager.Singleton.SaveGame();
     }
 
     public void Resume() {
@@ -165,6 +163,14 @@ public class Player : MonoBehaviour
 
     public void UpdateHealth() {
         Healthbar.fillAmount = health/maxHealth;
+        if (health <= 0) {
+            GameManager.Singleton.NewGame(); // new game because dead..
+            LevelManager.current.MainMenu(); // back to main menu!
+        }
+    }
+
+    public void ReturnToMainMenu() {
+        LevelManager.current.MainMenu(); // back to main menu!
     }
 
     public bool TryLockOn(Entity target) {

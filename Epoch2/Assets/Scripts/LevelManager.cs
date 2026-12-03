@@ -5,6 +5,8 @@ public class LevelManager : MonoBehaviour
     public static LevelManager current;
     public EnemySpawner enemySpawner;
     public string nextLevel; 
+
+    public int currentStageScore = 0;
     void Awake() {
         if (current) { Destroy(current.gameObject); }
         current = this;
@@ -19,5 +21,14 @@ public class LevelManager : MonoBehaviour
     public void NextLevel() {
         if (nextLevel=="") return;
         SceneManager.LoadScene(nextLevel, LoadSceneMode.Single);
+        
+        GameManager.Singleton.currentSave.level = nextLevel;
+        GameManager.Singleton.currentSave.score+=currentStageScore;
+        GameManager.Singleton.SaveGame();
+    }
+
+    public void MainMenu() {
+        Destroy(Player.Singleton.gameObject);
+        SceneManager.LoadScene("sceneMenu", LoadSceneMode.Single);
     }
 }
