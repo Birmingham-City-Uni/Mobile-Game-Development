@@ -10,8 +10,8 @@ public class PhysicsRecorder : MonoBehaviour
     // Dice variables
     new Transform transform; 
     Rigidbody rb; 
-    float Min = -7.5f;
-    float Max = 7.5f;
+    float Min = -12f;
+    float Max = 12f;
     float Value; 
 
     // Animation variables
@@ -57,7 +57,10 @@ public class PhysicsRecorder : MonoBehaviour
 
             AssetDatabase.CreateAsset(clip, path); 
             AssetDatabase.SaveAssets(); 
-            AssetDatabase.Refresh(); 
+            AssetDatabase.Refresh();
+
+            Recorder.ResetRecording();
+            Recorder.BindComponentsOfType<Transform>(gameObject, true);
 
             Debug.Log("Saved Animation Clip to: " + path); 
         }
@@ -79,6 +82,7 @@ public class PhysicsRecorder : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.R) && IsRecording == false)
         {
             transform.position = new Vector3(0f, 0f, 0f);
+            transform.rotation = Quaternion.Euler(270f, 0f, 0f); 
 
             rb.linearVelocity = Vector3.zero; 
             rb.angularVelocity = Vector3.zero; 
