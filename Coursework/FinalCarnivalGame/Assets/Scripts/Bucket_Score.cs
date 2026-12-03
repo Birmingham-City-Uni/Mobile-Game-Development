@@ -7,7 +7,7 @@ public class Bucket_Score : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Score.Instance.addScore();
-            Score.Instance.remainingBalls();
+            //Score.Instance.remainingBalls();
             Destroy(other.gameObject);
         }
     }

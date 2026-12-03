@@ -6,7 +6,7 @@ public class DestroyBall : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Score.Instance.remainingBalls();
+            //Score.Instance.remainingBalls();
             Destroy(other.gameObject);
         }
     }

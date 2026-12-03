@@ -171,3 +171,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   swipeNum: 0
   throwForce: 0.01
+  maxSwipes: 5

@@ -27,8 +27,6 @@ public class Score : MonoBehaviour
         gameOverOverlay.SetActive(false);
         gameOverText.SetActive(false);
         gameOverScore.SetActive(false);
-        Balls = 10;
-        Ball_UI.text = "Balls: " + Balls;
         Ball_Score = 0;
         Score_UI.text = "Score: " + Ball_Score;
     }
@@ -45,22 +43,11 @@ public class Score : MonoBehaviour
         Score_UI.text = "Score: " + Ball_Score;
     }
 
-    public void remainingBalls()
+    public void gameOver()
     {
-        Balls--;
-        Ball_UI.text = "Balls: " + Balls;
-        if (Balls < 1)
-        {
-            gameOverButton.SetActive(true);
-            gameOverOverlay.SetActive(true);
-            gameOverText.SetActive(true);
-            gameOverScore.SetActive(true);
-            gameOverScore_UI.text = "Score: " + Ball_Score;
-        }
-        else
-        {
-            SpawnBall.Instance.ballSpawn();
-        }
+        gameOverButton.SetActive(true);
+        gameOverOverlay.SetActive(true);
+        gameOverText.SetActive(true);
     }
 
     private void Awake()

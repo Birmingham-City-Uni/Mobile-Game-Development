@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 public class Swipe_Script : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class Swipe_Script : MonoBehaviour
     Rigidbody2D rb;
     bool isDragging = false;
 
+    [SerializeField] int maxSwipes;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -21,6 +24,14 @@ public class Swipe_Script : MonoBehaviour
 
     void Update()
     {
+        if (swipeNum >= maxSwipes)
+        {
+            Score.Instance.gameOver();
+        }
+
+
+
+
         // This section of code is for testing on my PC as it was much easier for me to test on PC then go to phone rather than constantly switching between the two.
         if (Mouse.current != null)
         {
@@ -66,5 +77,6 @@ public class Swipe_Script : MonoBehaviour
         rb.AddForce(direction * throwForce, ForceMode2D.Impulse);
 
         isDragging = false;
+        swipeNum++;
     }
 }
