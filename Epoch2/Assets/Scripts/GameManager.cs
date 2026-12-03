@@ -2,8 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public enum GameState {
-    Running,
     Paused,
+    Running,
     Loading,
     Saving
 }
@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public GameState gameState;
     
     public SaveData currentSave;
+    private SaveData defaultSave;
 
     void Awake() {
         if (Singleton) {Destroy(gameObject); return;}
@@ -22,9 +23,9 @@ public class GameManager : MonoBehaviour
     }
 
     void Start() {
+        defaultSave = currentSave; // set default to the one in inspector
+        gameState = GameState.Paused;
         LoadGame();
-
-        gameState = GameState.Running;
     }
 
     public void SaveGame() {
@@ -38,18 +39,21 @@ public class GameManager : MonoBehaviour
         gameState = previousState;
     }
 
+    public void NewGame() {
+        currentSave = defaultSave;
+        SaveGame();
+    }
+
     public SaveData LoadGame() {
         GameState previousState = gameState;
         gameState = GameState.Loading;
 
         string filePath = Application.persistentDataPath + "/saveData.json";
-        bool fileLoaded = false;
 
         if (System.IO.File.Exists(filePath)) {
             string jsonData = System.IO.File.ReadAllText(filePath);
             if (jsonData!="") {
                 currentSave = JsonUtility.FromJson<SaveData>(jsonData);
-                fileLoaded = true;
             }
         }
 
