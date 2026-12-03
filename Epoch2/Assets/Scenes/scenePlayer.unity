@@ -731,6 +731,7 @@ MonoBehaviour:
   PauseScreen: {fileID: 1951651571}
   Healthbar: {fileID: 18617185}
   SwapButton: {fileID: 1631325247}
+  ThingForTestingAccelerometer: {fileID: 1207119908}
 --- !u!65 &662511752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6186,7 +6187,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1207119908}
   - component: {fileID: 1207119907}
-  - component: {fileID: 1207119906}
   - component: {fileID: 1207119905}
   - component: {fileID: 1207119904}
   m_Layer: 0
@@ -6244,20 +6244,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1207119906
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1207119903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f3b20787b36ab94f97bc29b52c062da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  canLockOn: 1
-  health: 5
 --- !u!212 &1207119907
 SpriteRenderer:
   serializedVersion: 2
