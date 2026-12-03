@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using TMPro;
 
 public enum GameState {
     TitleScreen,
@@ -17,6 +18,10 @@ public class GameManager : MonoBehaviour
     
     public SaveData currentSave;
     private SaveData defaultSave;
+
+    public GameObject settingsMenu;
+    public Image tiltControlsImage;
+    public TMP_Text fovText;
 
     void Awake() {
         if (Singleton) {Destroy(gameObject); return;}
@@ -46,6 +51,19 @@ public class GameManager : MonoBehaviour
         SaveGame();
     }
 
+    public void ToggleTiltControls() {
+        saveData.tiltControls = !saveData.tiltControls;
+        tiltControlsImage.color = saveData.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
+    }
+
+    public void UpdateFOV() {
+        
+    }
+
+    public void CloseSettings() {
+        settingsMenu.SetActive(false);
+    }
+
     public SaveData LoadGame() {
         GameState previousState = gameState;
         gameState = GameState.Loading;
@@ -59,6 +77,9 @@ public class GameManager : MonoBehaviour
             }
         }
 
+        fovText.SetText("{0}",saveData.fov);
+        tiltControlsImage.color = tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
+
         gameState = previousState;
         return currentSave;
     }
@@ -67,8 +88,12 @@ public class GameManager : MonoBehaviour
 [System.Serializable]
 public struct SaveData {
     public string version;
+    public bool tiltControls; // is tilt controls enabled
+    public int fov;
 
-    public SaveData(string Version) {
+    public SaveData(string Version, bool TiltControls, int FOV) {
         version = Version;
+        tiltControls = TiltControls;
+        fov = FOV;
     } 
 }
