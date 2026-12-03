@@ -203,6 +203,10 @@ public class Player : MonoBehaviour
             }
         }
 
+        if (SystemInfo.supportsAccelerometer) {
+            InputSystem.EnableDevice(Accelerometer.current);
+        }
+
         StartCoroutine(VisualUpdate());
     }
 
