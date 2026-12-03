@@ -141,7 +141,7 @@
                 {
                     "name": "",
                     "id": "5de52247-18eb-4dfc-a9ab-7656e8bd6908",
-                    "path": "<Gyroscope>/angularVelocity",
+                    "path": "<Accelerometer>/acceleration",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Touch",
