@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 84211c1f44e171744a8f243a0c9f3e51
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - tapPouring: {fileID: 591593093647476860, guid: 369b5f910be783249805978979a06564, type: 3}
+  - PourSound: {fileID: 8300000, guid: 1b8ef7fff91a1a84c98bcd0f2d18ed0d, type: 3}
+  - hd: {fileID: -4665233746607065883, guid: d74084922a46dcb4eaa4d877206b635b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
