@@ -7,9 +7,12 @@ public class Bullet_Yellow : MonoBehaviour
     private int direction = -1;
     public int vibrateDurationMS = 100; //Milliseconds
 
+    private PlayerHealth playerHealth;
+#
     //Start is called before the first frame update
     void Start()
     {
+        playerHealth = GetComponent<PlayerHealth>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -41,6 +44,7 @@ public class Bullet_Yellow : MonoBehaviour
     //Destroy off screen
     void OnBecameInvisible()
     {
+        playerHealth.PlayerTakeDamage(1);
         Destroy(gameObject);
     }
 }
