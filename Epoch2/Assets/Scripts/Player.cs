@@ -116,6 +116,14 @@ public class Player : MonoBehaviour
         inputDirection = context.ReadValue<Vector2>();
     }
 
+    public void HandleGyro(InputAction.CallbackContext context) {
+        if (GameManager.Singleton.gameState != GameState.Running) return; 
+        //if gyroscope not enabled return
+        Vector3 gyroV3 = context.ReadValue<Vector3>();
+        inputDirection = new Vector2(gyroV3.x,gyroV3.z);
+        inputDirection = inputDirection.normalized;
+    }
+
     public IEnumerator VisualUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
         shipTransform.localRotation = Quaternion.Slerp(shipTransform.localRotation, Quaternion.Euler(0,0,inputDirection.x*20),0.185f);
