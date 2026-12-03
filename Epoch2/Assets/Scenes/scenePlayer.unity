@@ -335,8 +335,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 662511751}
         m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: SendMessage
-        m_Mode: 5
+        m_MethodName: Settings
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -383,53 +383,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 120116060}
   m_CullTransparentMesh: 1
---- !u!1 &130858874
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 130858876}
-  - component: {fileID: 130858875}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &130858875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130858874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6718f22468d692d47af55171b151b5f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  gameState: 0
-  currentSave:
-    version: p.0.1
---- !u!4 &130858876
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130858874}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.13054, y: 0.46645, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &313062790
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,6 +684,7 @@ MonoBehaviour:
   PauseScreen: {fileID: 1951651571}
   Healthbar: {fileID: 18617185}
   SwapButton: {fileID: 1631325247}
+  cam: {fileID: 662511750}
 --- !u!65 &662511752
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -820,22 +774,6 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
     m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 662511751}
-        m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: HandleGyro
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 350e08ad-9dfc-43a4-804f-eba05ca6469c
-    m_ActionName: Player/Gyro
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -6128,8 +6066,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 662511751}
         m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: SendMessage
-        m_Mode: 5
+        m_MethodName: 
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -7514,8 +7452,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 662511751}
         m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: SendMessage
-        m_Mode: 5
+        m_MethodName: Resume
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -8174,7 +8112,6 @@ SpriteRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 130858876}
   - {fileID: 1763582490}
   - {fileID: 662511747}
   - {fileID: 1455635194}

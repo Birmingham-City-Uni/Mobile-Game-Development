@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using TMPro;
@@ -21,7 +22,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject settingsMenu;
     public Image tiltControlsImage;
-    public TMP_Text fovText;
+    public TMP_InputField fovInput;
 
     void Awake() {
         if (Singleton) {Destroy(gameObject); return;}
@@ -31,7 +32,8 @@ public class GameManager : MonoBehaviour
 
     void Start() {
         defaultSave = currentSave; // set default to the one in inspector
-        
+        //SaveGame(); // debug only
+
         LoadGame();
     }
 
@@ -52,12 +54,12 @@ public class GameManager : MonoBehaviour
     }
 
     public void ToggleTiltControls() {
-        saveData.tiltControls = !saveData.tiltControls;
-        tiltControlsImage.color = saveData.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
+        currentSave.tiltControls = !currentSave.tiltControls;
+        tiltControlsImage.color = currentSave.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
     }
 
     public void UpdateFOV() {
-        
+        currentSave.fov = int.Parse(fovInput.text);
     }
 
     public void CloseSettings() {
@@ -77,8 +79,8 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        fovText.SetText("{0}",saveData.fov);
-        tiltControlsImage.color = tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
+        fovInput.text = currentSave.fov.ToString();
+        tiltControlsImage.color = currentSave.tiltControls ? new Color(0.3f,0.82f,0.3f,1f) : new Color(0.82f,0.3f,0.3f,1f);
 
         gameState = previousState;
         return currentSave;

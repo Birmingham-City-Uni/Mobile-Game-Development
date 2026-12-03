@@ -29,8 +29,7 @@ public class Player : MonoBehaviour
     public GameObject PauseScreen;
     public Image Healthbar;
     public RectTransform SwapButton;
-
-    private bool gravityEnabled = true;
+    public Camera cam;
 
     public IEnumerator Shoot() {
         if (!shootHeldDown) {
@@ -110,6 +109,7 @@ public class Player : MonoBehaviour
 
     public void Resume() {
         GameManager.Singleton.gameState = GameState.Running;
+        cam.fieldOfView = GameManager.Singleton.currentSave.fov;
         PauseScreen.SetActive(false);
     }
 
@@ -118,10 +118,14 @@ public class Player : MonoBehaviour
         inputDirection = context.ReadValue<Vector2>();
     }
 
+    public void Settings() {
+        GameManager.Singleton.settingsMenu.SetActive(true);
+    }
+
     public IEnumerator VisualUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
         
-        if (gravityEnabled) {
+        if (GameManager.Singleton.currentSave.tiltControls==true && GravitySensor.current!=null) {
             inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().x,0);
         }
         
@@ -168,7 +172,6 @@ public class Player : MonoBehaviour
         delta = new Vector3(delta.x*10,delta.y,delta.z); // transform delta X
 
         float SQRDistance = delta.sqrMagnitude;
-        print(SQRDistance);
         if (!target.gameObject.activeSelf||!target.enabled||!target.canLockOn) return false; // if script is not active, or cant lock on then return false
         if (SQRDistance > maxLockOnDistance) return false;
         if (SQRDistance < lockOnSQRDistance || target == lockOnTarget) {
@@ -199,9 +202,10 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (gravityEnabled && GravitySensor.current != null) {
+        if (GameManager.Singleton.currentSave.tiltControls && GravitySensor.current != null) {
             InputSystem.EnableDevice(GravitySensor.current);
         }
+        cam.fieldOfView = GameManager.Singleton.currentSave.fov;
 
         StartCoroutine(VisualUpdate());
     }

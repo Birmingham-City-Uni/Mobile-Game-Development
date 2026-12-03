@@ -20,15 +20,6 @@ public class MenuScript : MonoBehaviour
         SceneManager.LoadScene("scenePlayer", LoadSceneMode.Single);
     }
     public void Settings() {
-        /*
-        Settings = SceneManager.LoadScene("sceneSettings", LoadSceneMode.Additive);
-        SceneManager.SetActiveScene(settingsScene);
-        */  
-    }
-    public void CloseSettings() {
-        /*
-        SceneManager.SetActiveScene(currentScene);
-        SceneManager.UnloadScene(settingsScene);
-        */
+        GameManager.Singleton.settingsMenu.SetActive(true);
     }
 }
