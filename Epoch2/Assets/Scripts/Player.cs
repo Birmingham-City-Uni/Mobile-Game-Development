@@ -31,6 +31,7 @@ public class Player : MonoBehaviour
     public RectTransform SwapButton;
 
     public Transform ThingForTestingAccelerometer;
+    private bool gravityEnabled = true;
 
     public IEnumerator Shoot() {
         if (!shootHeldDown) {
@@ -118,17 +119,14 @@ public class Player : MonoBehaviour
         inputDirection = context.ReadValue<Vector2>();
     }
 
-    public void HandleGyro(InputAction.CallbackContext context) {
-        if (GameManager.Singleton.gameState != GameState.Running) return; 
-        //if gyroscope not enabled return
-        Vector3 accel = context.ReadValue<Vector3>();
-        ThingForTestingAccelerometer.position = accel.normalized;
-        inputDirection = new Vector2(accel.x,accel.y);
-        inputDirection = inputDirection.normalized;
-    }
-
     public IEnumerator VisualUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
+        
+        if (gravityEnabled) {
+            ThingForTestingAccelerometer.position = GravitySensor.current.gravity.ReadValue();
+            inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().y,0);
+        }
+        
         shipTransform.localRotation = Quaternion.Slerp(shipTransform.localRotation, Quaternion.Euler(0,0,inputDirection.x*20),0.185f);
         shipTransform.localPosition = Vector3.Lerp(shipTransform.localPosition, shipOffset+new Vector3(inputDirection.x*0.9f,0,0),0.1f);
 
@@ -203,8 +201,8 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (SystemInfo.supportsAccelerometer) {
-            InputSystem.EnableDevice(Accelerometer.current);
+        if (gravityEnabled && GravitySensor.current != null) {
+            InputSystem.EnableDevice(GravitySensor.current);
         }
 
         StartCoroutine(VisualUpdate());

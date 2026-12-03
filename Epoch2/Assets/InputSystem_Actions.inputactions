@@ -15,16 +15,6 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
-                },
-                {
-                    "name": "Gyro",
-                    "type": "Value",
-                    "id": "350e08ad-9dfc-43a4-804f-eba05ca6469c",
-                    "expectedControlType": "Vector3",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true,
-                    "priority": 0
                 }
             ],
             "bindings": [
@@ -137,17 +127,6 @@
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "5de52247-18eb-4dfc-a9ab-7656e8bd6908",
-                    "path": "<Accelerometer>/acceleration",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Touch",
-                    "action": "Gyro",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 }
             ]
         }
