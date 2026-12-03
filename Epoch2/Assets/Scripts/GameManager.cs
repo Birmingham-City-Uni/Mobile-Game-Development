@@ -11,7 +11,7 @@ public enum GameState {
 public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;
-    /*[HideInInspector]*/ public GameState gameState; //default value
+    public GameState gameState;
     
     public SaveData currentSave;
 
@@ -23,8 +23,6 @@ public class GameManager : MonoBehaviour
 
     void Start() {
         LoadGame();
-
-        Debug.Log(currentSave.version);
 
         gameState = GameState.Running;
     }
@@ -55,10 +53,6 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        /*if (fileLoaded == false) {
-            currentSave = new SaveData();
-        }*/
-
         gameState = previousState;
         return currentSave;
     }
@@ -71,24 +65,4 @@ public struct SaveData {
     public SaveData(string Version) {
         version = Version;
     } 
-}
-
-
-
-
-//for saving json lists
-
-//[System.Serializable]
-//public class SaveDataListItem {} 
-
-//used like List<SaveDataListItem>()
-//and JSONList<SaveDataListItem>(List)
-
-[System.Serializable]
-public class JSONList<typeSet>
-{
-    public List<typeSet> list;
-    public JSONList(List<typeSet> list) {
-        this.list = list;
-    }
 }
