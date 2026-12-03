@@ -48,7 +48,7 @@ public class Bullet_Yellow : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Hitplane"))
         {
-            Physics2D.IgnoreCollision(collision.collider, GetComponent<Collider2D>());
+            Destroy(gameObject);
         }
 
     }
@@ -57,8 +57,10 @@ public class Bullet_Yellow : MonoBehaviour
 
 
     //Destroy off screen
+    /*
     void OnBecameInvisible()
     {       
         Destroy(gameObject);
     }
+    */
 }
