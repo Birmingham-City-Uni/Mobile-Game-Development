@@ -1300,7 +1300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletSpawner
   bulletPrefab: {fileID: 4331085202526483651, guid: f43e9745b2dfaaf468f7288d8980396e, type: 3}
-  spawnInterval: 0.275
+  spawnInterval: 0.35
 --- !u!1 &1370051638
 GameObject:
   m_ObjectHideFlags: 0
