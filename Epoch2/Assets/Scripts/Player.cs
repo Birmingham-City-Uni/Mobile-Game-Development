@@ -30,6 +30,8 @@ public class Player : MonoBehaviour
     public Image Healthbar;
     public RectTransform SwapButton;
 
+    public Transform ThingForTestingAccelerometer;
+
     public IEnumerator Shoot() {
         if (!shootHeldDown) {
             if (hitscanObject) Destroy(hitscanObject);
@@ -119,8 +121,9 @@ public class Player : MonoBehaviour
     public void HandleGyro(InputAction.CallbackContext context) {
         if (GameManager.Singleton.gameState != GameState.Running) return; 
         //if gyroscope not enabled return
-        Vector3 gyroV3 = context.ReadValue<Vector3>();
-        inputDirection = new Vector2(gyroV3.x,0);
+        Vector3 accel = context.ReadValue<Vector3>();
+        ThingForTestingAccelerometer.position = accel.normalized;
+        inputDirection = new Vector2(accel.x,accel.y);
         inputDirection = inputDirection.normalized;
     }
 

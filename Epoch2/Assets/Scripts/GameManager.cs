@@ -27,7 +27,9 @@ public class GameManager : MonoBehaviour
     void Start() {
         defaultSave = currentSave; // set default to the one in inspector
         
-        InputSystem.EnableDevice(Accelerometer.current);
+        if (SystemInfo.supportsAccelerometer) {
+            InputSystem.EnableDevice(Accelerometer.current);
+        }
 
         LoadGame();
     }
