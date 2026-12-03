@@ -30,7 +30,6 @@ public class Player : MonoBehaviour
     public Image Healthbar;
     public RectTransform SwapButton;
 
-    public Transform ThingForTestingAccelerometer;
     private bool gravityEnabled = true;
 
     public IEnumerator Shoot() {
@@ -123,8 +122,7 @@ public class Player : MonoBehaviour
         if (GameManager.Singleton.gameState != GameState.Running) yield return new WaitUntil(() => GameManager.Singleton.gameState != GameState.Running);
         
         if (gravityEnabled) {
-            ThingForTestingAccelerometer.position = GravitySensor.current.gravity.ReadValue();
-            inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().y,0);
+            inputDirection = new Vector2(GravitySensor.current.gravity.ReadValue().x,0);
         }
         
         shipTransform.localRotation = Quaternion.Slerp(shipTransform.localRotation, Quaternion.Euler(0,0,inputDirection.x*20),0.185f);
