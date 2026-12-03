@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class GameUIManager : MonoBehaviour
 {
@@ -11,7 +13,13 @@ public class GameUIManager : MonoBehaviour
     [Header("UI Elements")]
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI healthText;
+    public TextMeshProUGUI finalScoreText;
 
+    [Header("UI Objects")]
+    public GameObject mainGameUI;
+    public GameObject loseMenu;
+
+    private bool loseMenuActive = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +38,16 @@ public class GameUIManager : MonoBehaviour
         {
             scoreText.text = "Score: " + playerManager.playerScore.ToString();
         }
+
+        //Game Over Score Text
+        finalScoreText.text = "Final Score: " + playerManager.playerScore.ToString();
+
+        //Lose Screen
+        if (!loseMenuActive && PlayerHealth.currentHealth <= 0)
+        {
+            loseMenuActive = true;
+            ActivateLoseMenu();
+        }
     }
 
     void RecentrePlayer()
@@ -38,5 +56,18 @@ public class GameUIManager : MonoBehaviour
         {
             playerManager.transform.position = new Vector3(playerManager.transform.position.x, 0f, playerManager.transform.position.z);
         }
+    }
+
+    public void ActivateLoseMenu()
+    {
+        Time.timeScale = 0f;
+        loseMenu.SetActive(true);
+        mainGameUI.SetActive(false);
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Time.timeScale = 1f;
     }
 }

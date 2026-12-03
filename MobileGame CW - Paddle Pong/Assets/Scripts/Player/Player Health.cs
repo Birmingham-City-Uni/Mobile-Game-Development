@@ -9,6 +9,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Player Status")]
     public bool gameOver;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
         {
             PlayerTakeDamage(1);
         }
+
     }
 
     public void PlayerTakeDamage(float _damage)
