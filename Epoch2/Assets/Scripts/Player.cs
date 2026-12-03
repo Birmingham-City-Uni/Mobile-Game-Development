@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     private float lockOnSQRDistance;
     public Transform lockOnTransform;
     private float lockOnTime;
-    private float maxLockOnDistance = 60f; // distance sqr
+    private float maxLockOnDistance = 200f; // distance sqr
     [HideInInspector] public GameObject hitscanObject;
     [HideInInspector] public bool shootHeldDown;
 
@@ -158,7 +158,7 @@ public class Player : MonoBehaviour
 
     public bool TryLockOn(Entity target) {
         Vector3 delta = target.transform.position-(transform.position+shipOffset+new Vector3(inputDirection.x*2f,0,0));
-        delta = new Vector3(delta.x*5,delta.y,delta.z); // transform delta X
+        delta = new Vector3(delta.x*10,delta.y,delta.z); // transform delta X
 
         float SQRDistance = delta.sqrMagnitude;
         print(SQRDistance);
