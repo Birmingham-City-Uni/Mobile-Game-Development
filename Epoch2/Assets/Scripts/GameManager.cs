@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public enum GameState {
+    TitleScreen,
     Paused,
     Running,
     Loading,
@@ -24,7 +25,6 @@ public class GameManager : MonoBehaviour
 
     void Start() {
         defaultSave = currentSave; // set default to the one in inspector
-        gameState = GameState.Paused;
         LoadGame();
     }
 

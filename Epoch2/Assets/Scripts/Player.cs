@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     private float lockOnSQRDistance;
     public Transform lockOnTransform;
     private float lockOnTime;
-    private float maxLockOnDistance = 20f;
+    private float maxLockOnDistance = 60f; // distance sqr
     [HideInInspector] public GameObject hitscanObject;
     [HideInInspector] public bool shootHeldDown;
 
@@ -157,7 +157,11 @@ public class Player : MonoBehaviour
     }
 
     public bool TryLockOn(Entity target) {
-        float SQRDistance = (target.transform.position-(transform.position+shipOffset+new Vector3(inputDirection.x*2f,0,0))).sqrMagnitude;
+        Vector3 delta = target.transform.position-(transform.position+shipOffset+new Vector3(inputDirection.x*2f,0,0));
+        delta = new Vector3(delta.x*5,delta.y,delta.z); // transform delta X
+
+        float SQRDistance = delta.sqrMagnitude;
+        print(SQRDistance);
         if (!target.gameObject.activeSelf||!target.enabled||!target.canLockOn) return false; // if script is not active, or cant lock on then return false
         if (SQRDistance > maxLockOnDistance) return false;
         if (SQRDistance < lockOnSQRDistance || target == lockOnTarget) {
