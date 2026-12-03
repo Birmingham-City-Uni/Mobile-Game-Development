@@ -120,7 +120,7 @@ public class Player : MonoBehaviour
         if (GameManager.Singleton.gameState != GameState.Running) return; 
         //if gyroscope not enabled return
         Vector3 gyroV3 = context.ReadValue<Vector3>();
-        inputDirection = new Vector2(gyroV3.x,gyroV3.z);
+        inputDirection = new Vector2(gyroV3.x,0);
         inputDirection = inputDirection.normalized;
     }
 

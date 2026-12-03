@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 public enum GameState {
@@ -25,6 +26,9 @@ public class GameManager : MonoBehaviour
 
     void Start() {
         defaultSave = currentSave; // set default to the one in inspector
+        
+        InputSystem.EnableDevice(Accelerometer.current);
+
         LoadGame();
     }
 
