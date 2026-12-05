@@ -1830,6 +1830,7 @@ MonoBehaviour:
   - {fileID: 7400000, guid: d99c988dcf929d8409441297960442f4, type: 2}
   - {fileID: 7400000, guid: 5f147c1c17ed3c84fa8f4dd467540ddd, type: 2}
   PredeterminedRoll: {fileID: 1588811295}
+  RoundManager: {fileID: 1588811297}
   isRolling: 0
 --- !u!1 &429343865
 GameObject:
@@ -2987,9 +2988,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 471579498}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -220, y: -400}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 320, y: 560}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &565192972
@@ -5711,9 +5712,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 471579498}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -795, y: -400}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -255, y: 560}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1322109693
@@ -6417,6 +6418,7 @@ GameObject:
   - component: {fileID: 1588811294}
   - component: {fileID: 1588811295}
   - component: {fileID: 1588811296}
+  - component: {fileID: 1588811297}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -6502,6 +6504,31 @@ MonoBehaviour:
   Dots: 0
   DotMultipler: 1
   DotsUI: {fileID: 1749026466}
+--- !u!114 &1588811297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588811289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b7f0c337a494ab44a2578a00a8f6dac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundManager
+  Tier1Rounds:
+  - {fileID: 11400000, guid: 406c538d8481f384ab9d2a2a283b64f6, type: 2}
+  - {fileID: 11400000, guid: ba377d97d3b616846a4d003f7efd3eb9, type: 2}
+  - {fileID: 11400000, guid: d4781d8ca7aa27e4690c8a2fa45eeda2, type: 2}
+  - {fileID: 11400000, guid: 3d63c0f5a91c1d9479faa98305c18820, type: 2}
+  - {fileID: 11400000, guid: d8d0f463733b07d448911212933c159d, type: 2}
+  - {fileID: 11400000, guid: 5b28934d4dc78eb478f7b21976a41572, type: 2}
+  - {fileID: 11400000, guid: 663302b886cb08e41b41ba565fa4d51d, type: 2}
+  - {fileID: 11400000, guid: f172dfa24f0843a4c89aa934ce28fc10, type: 2}
+  - {fileID: 11400000, guid: 30222b6a363cac94581bede9c2bb8a76, type: 2}
+  - {fileID: 11400000, guid: 2eb3be7571ecf864e825dd61feb96d65, type: 2}
+  RollsUI: {fileID: 1322109693}
+  SixesUI: {fileID: 565192972}
 --- !u!1 &1589267433
 GameObject:
   m_ObjectHideFlags: 0
@@ -7106,9 +7133,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 471579498}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -170}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 745}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1830111893
