@@ -7,11 +7,7 @@ using UnityEngine;
 
 public class RollManager : MonoBehaviour
 {
-    [SerializeField] private RollOutcome RollOutcome;
-    [SerializeField] GameObject Dice;
-    [SerializeField] AnimationClip[] RollAnimations;
     [SerializeField] DotsManager DotsManager;
-
     [SerializeField] GameObject Dice; 
     [SerializeField] AnimationClip[] RollAnimations;
     [SerializeField] PredeterminedRoll PredeterminedRoll;
@@ -20,7 +16,8 @@ public class RollManager : MonoBehaviour
 
     Vector3 StartPos = new Vector3(0, -85, 0); 
     Vector3 StartRotation = new Vector3(270, 0, 0); 
-    public bool isRolling = false; 
+    public bool isRolling = false;
+    int Outcome;
 
     private void Awake()
     {
@@ -38,7 +35,7 @@ public class RollManager : MonoBehaviour
         Outcome = PredeterminedRoll.Roll();
         if (Outcome < 1 || Outcome > RollAnimations.Length)
         {
-            Debug.LogError("Invalid outcome: " + RollOutcome.Outcome);
+            Debug.LogError("Invalid outcome: " + Outcome);
             return;
         }
 
@@ -77,7 +74,7 @@ public class RollManager : MonoBehaviour
         Dice.GetComponent<Animator>().enabled = true; 
         DiceAnimator.Play(SelectedAnimation.name, 0, 0f);
 
-        DotsManager.CalculateDots(RollOutcome.Outcome);
+        DotsManager.CalculateDots(Outcome);
 
         StartCoroutine(WaitToReset(SelectedAnimation.length));
     }

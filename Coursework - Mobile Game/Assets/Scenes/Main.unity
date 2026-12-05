@@ -1766,6 +1766,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bb2e983263a3184390c9feb4f1182a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RollManager
+  DotsManager: {fileID: 0}
   Dice: {fileID: 423621947}
   RollAnimations:
   - {fileID: 7400000, guid: 7c63f76333b443c4098dc4f527013260, type: 2}
@@ -2134,7 +2135,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2274,6 +2275,9 @@ RectTransform:
   - {fileID: 723771886}
   - {fileID: 1581065784}
   - {fileID: 420219439}
+  - {fileID: 565192971}
+  - {fileID: 1322109692}
+  - {fileID: 1749026468}
   m_Father: {fileID: 1104044937}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2598,8 +2602,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.9999683, y: 0.9999683, z: 0.9999683}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 582866763}
+  m_Children: []
   m_Father: {fileID: 933024481}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2802,8 +2805,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 569541088}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2987,7 +2989,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -558, y: -153}
+  m_AnchoredPosition: {x: -506, y: -336}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &565192972
@@ -3387,7 +3389,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -119}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &723771887
@@ -3735,7 +3737,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 136867238}
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3874,8 +3876,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1316975470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 14, y: 0.00002861023}
   m_SizeDelta: {x: 44.983, y: 10.427}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4089,7 +4091,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5455,7 +5457,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1439209645}
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5711,7 +5713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -797, y: -341.0279}
+  m_AnchoredPosition: {x: -810, y: -486}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1322109693
@@ -6414,6 +6416,7 @@ GameObject:
   - component: {fileID: 1588811291}
   - component: {fileID: 1588811294}
   - component: {fileID: 1588811295}
+  - component: {fileID: 1588811296}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -6484,6 +6487,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 584e5ca7c9f89a740909eab9398289f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PredeterminedRoll
+--- !u!114 &1588811296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588811289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d460b7f877c1084da508a1d28a5c331, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DotsManager
+  Dots: 0
+  DotMultipler: 1
+  DotsUI: {fileID: 1749026466}
 --- !u!1 &1589267433
 GameObject:
   m_ObjectHideFlags: 0
@@ -6516,7 +6534,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 268782145}
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -7090,7 +7108,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -340.32947, y: -341.0279}
+  m_AnchoredPosition: {x: -220.00012, y: -485.99982}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1830111893
@@ -7540,7 +7558,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2044285732}
-  m_Father: {fileID: 569541088}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -8102,7 +8120,7 @@ RectTransform:
   m_Father: {fileID: 219915172}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8430,3 +8448,9 @@ SceneRoots:
   - {fileID: 1588811290}
   - {fileID: 334770737}
   - {fileID: 2053571609}
+  - {fileID: 461505949}
+  - {fileID: 742987860}
+  - {fileID: 812540551}
+  - {fileID: 1263841775}
+  - {fileID: 1589267434}
+  - {fileID: 1974512371}
