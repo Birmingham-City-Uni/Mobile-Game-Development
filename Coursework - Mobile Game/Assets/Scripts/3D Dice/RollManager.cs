@@ -11,6 +11,13 @@ public class RollManager : MonoBehaviour
     [SerializeField] GameObject Dice;
     [SerializeField] AnimationClip[] RollAnimations;
     [SerializeField] DotsManager DotsManager;
+
+    [SerializeField] GameObject Dice; 
+    [SerializeField] AnimationClip[] RollAnimations;
+    [SerializeField] PredeterminedRoll PredeterminedRoll;
+
+    AnimationClip SelectedAnimation;
+
     Vector3 StartPos = new Vector3(0, -85, 0); 
     Vector3 StartRotation = new Vector3(270, 0, 0); 
     public bool isRolling = false; 
@@ -28,13 +35,43 @@ public class RollManager : MonoBehaviour
     public void PlayRollAnimation()
     {
         isRolling = true;
-        RollOutcome.DetermineOutcome();
-        if (RollOutcome.Outcome < 1 || RollOutcome.Outcome > RollAnimations.Length)
+        Outcome = PredeterminedRoll.Roll();
+        if (Outcome < 1 || Outcome > RollAnimations.Length)
         {
             Debug.LogError("Invalid outcome: " + RollOutcome.Outcome);
             return;
         }
-        AnimationClip SelectedAnimation = RollAnimations[RollOutcome.Outcome - 1]; 
+
+        if (Outcome == 1)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(0, 10)];
+        }
+
+        else if (Outcome == 2)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(10, 20)];
+        }
+
+        else if (Outcome == 3)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(20, 30)];
+        }
+
+        else if (Outcome == 4)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(30, 40)];
+        }
+
+        else if (Outcome == 5)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(40, 50)];
+        }
+
+        else if (Outcome == 6)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(50, 60)];
+        }
+
         Animator DiceAnimator = Dice.GetComponent<Animator>(); 
 
         Dice.GetComponent<Animator>().enabled = true; 
