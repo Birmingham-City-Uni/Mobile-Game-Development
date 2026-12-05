@@ -1,4 +1,4 @@
-using Unity.VisualScripting.ReorderableList;
+//using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,9 +6,10 @@ public class MoveBlocks : MonoBehaviour
     , IPointerDownHandler, IPointerUpHandler, IDragHandler
 {
 
-    public Vector2 startPos;
+    public Vector3 startPos;
+    public float snapDistance = 50f;
 
-   
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
