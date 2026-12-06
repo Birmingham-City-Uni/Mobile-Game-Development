@@ -3000,7 +3000,7 @@ MonoBehaviour:
   boxStationPanel: {fileID: 1205443411}
   protectionStationPanel: {fileID: 885166763}
   nextStationButton: {fileID: 1098205975}
-  boxResultPopup: {fileID: 712641275}
+  boxResultPopup: {fileID: 529487455}
   resultText: {fileID: 276380598}
   boxStationCorrect: 0
 --- !u!1 &1276906564
