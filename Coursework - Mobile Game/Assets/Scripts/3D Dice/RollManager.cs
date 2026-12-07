@@ -11,6 +11,7 @@ public class RollManager : MonoBehaviour
     [SerializeField] GameObject Dice; 
     [SerializeField] AnimationClip[] RollAnimations;
     [SerializeField] PredeterminedRoll PredeterminedRoll;
+    [SerializeField] RoundManager RoundManager;
 
     AnimationClip SelectedAnimation;
 
@@ -69,11 +70,17 @@ public class RollManager : MonoBehaviour
             SelectedAnimation = RollAnimations[Random.Range(50, 60)];
         }
 
+        else if (Outcome == 12)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(50, 60)];
+        }
+
         Animator DiceAnimator = Dice.GetComponent<Animator>(); 
 
         Dice.GetComponent<Animator>().enabled = true; 
         DiceAnimator.Play(SelectedAnimation.name, 0, 0f);
 
+        RoundManager.ProcessRoll(Outcome);
         DotsManager.CalculateDots(Outcome);
 
         StartCoroutine(WaitToReset(SelectedAnimation.length));
@@ -90,7 +97,8 @@ public class RollManager : MonoBehaviour
 
     IEnumerator WaitToReset(float Duration)
     {
-        yield return new WaitForSeconds(Duration + 0.3f);
+        yield return new WaitForSeconds(Duration);
+        RoundManager.Update6Text();
         DotsManager.DisplayDots();
         ResetDice(); 
     }

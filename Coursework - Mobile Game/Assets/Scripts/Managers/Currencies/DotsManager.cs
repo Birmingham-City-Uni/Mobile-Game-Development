@@ -32,8 +32,21 @@ public class DotsManager : MonoBehaviour
         DotsRounded = Mathf.RoundToInt(Dots);
     }
 
+    public void SubtractDots(int Num)
+    {
+        Dots = Dots - Num;
+        DotsRounded = Mathf.RoundToInt(Dots);
+    }
+
     public void DisplayDots()
     {
-        DotsUI.text = DotsRounded.ToString();
+        DotsUI.text = $"£{DotsRounded}";
+    }
+
+    public void ResetDots()
+    {
+        Dots = 0;
+        DotsRounded = Mathf.RoundToInt(Dots);
+        DisplayDots();
     }
 }
