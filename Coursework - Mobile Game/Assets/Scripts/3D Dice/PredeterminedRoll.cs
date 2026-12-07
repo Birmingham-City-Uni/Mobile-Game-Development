@@ -3,23 +3,40 @@ using UnityEngine;
 public class PredeterminedRoll : MonoBehaviour
 {
     int Outcome;
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] RoundUpgradeManager RoundUpgradeManager;
 
     public int Roll()
     {
-        Outcome = Random.Range(1, 7);
+        float Roll = Random.Range(0f, 100f);
+
+        if (Roll <= RoundUpgradeManager.SixChance)
+        {
+            Outcome = 6;
+        }
+
+        else
+        {
+            Outcome = Random.Range(1, 6);
+        }
+
+        if (Outcome == 6)
+        {
+            float TwinSixRoll = Random.Range(0, 100);
+            if (TwinSixRoll <= RoundUpgradeManager.TwinSixPercentage)
+            {
+                Outcome = 12;
+            }
+        }
+
+        if (Outcome == 5)
+        {
+            float TipOverRoll = Random.Range(0, 100);
+            if (TipOverRoll <= RoundUpgradeManager.TipOverPercentage)
+            {
+                Outcome = 6;
+            }
+        }
+
         return Outcome;
     }
 

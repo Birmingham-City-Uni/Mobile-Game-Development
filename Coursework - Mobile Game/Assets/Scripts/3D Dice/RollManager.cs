@@ -70,6 +70,11 @@ public class RollManager : MonoBehaviour
             SelectedAnimation = RollAnimations[Random.Range(50, 60)];
         }
 
+        else if (Outcome == 12)
+        {
+            SelectedAnimation = RollAnimations[Random.Range(50, 60)];
+        }
+
         Animator DiceAnimator = Dice.GetComponent<Animator>(); 
 
         Dice.GetComponent<Animator>().enabled = true; 
