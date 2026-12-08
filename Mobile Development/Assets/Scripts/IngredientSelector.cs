@@ -7,88 +7,42 @@ public class IngredientSelector : MonoBehaviour
     public GameObject bakeButton;
     public GameObject mergeCanvas;
     public GameObject winCanvas;
-
+    public bool selectedFlour;
+    public bool selectedYeast;
+    public bool selectedEgg;
     void Start()
     {
 
     }
     void Update()
     {
-        Debug.Log(GameData.selectedIngredients);
-        if (GameData.selectedIngredients == GameData.ingredientNumber)
+        if (GameData.needsFlour == selectedFlour)
         {
-            BakeButton();
+            if (GameData.needsYeast == selectedYeast)
+            {
+                if (GameData.needsEgg == selectedEgg)
+                {
+                    BakeButton();
+                }
+            }
         }
     }
     public void SetFlour() // in the future seperat the set ingredients script from the bake button & win script
     {
-        flipFlop = !flipFlop;
-        if (flipFlop == false)
-        {
-            if (GameData.needsFlour == true)
-            {
-                GameData.selectedIngredients--;
-            }
-            Debug.Log($"unselected");
-        }
-        if (flipFlop == true)
-        {
-            if (GameData.needsFlour == true)
-            {
-                GameData.selectedIngredients++;
-                gameObject.SetActive(false);
-            }
-            Debug.Log($"selected");
-            Handheld.Vibrate();
-        }
+        selectedFlour = !selectedFlour;
     }
     public void SetYeast()
     {
-        flipFlop = !flipFlop;
-        if (flipFlop == false)
-        {
-            if (GameData.needsYeast == true)
-            {
-                GameData.selectedIngredients--;
-            }
-            Debug.Log($"unselected");
-        }
-        if (flipFlop == true)
-        {
-            if (GameData.needsYeast == true)
-            {
-                GameData.selectedIngredients++;
-                gameObject.SetActive(false);
-            }
-            Debug.Log($"selected");
-            Handheld.Vibrate();
-        }
+        selectedYeast = !selectedYeast;
     }
     public void SetEgg()
     {
-        flipFlop = !flipFlop;
-        if (flipFlop == false)
-        {
-            if (GameData.needsEgg == true)
-            {
-                GameData.selectedIngredients--;
-            }
-            Debug.Log($"unselected");
-        }
-        if (flipFlop == true)
-        {
-            if (GameData.needsEgg == true)
-            {
-                GameData.selectedIngredients++;
-                gameObject.SetActive(false);
-            }
-            Debug.Log($"selected");
-            Handheld.Vibrate();
-        }
+        selectedEgg = !selectedEgg;
     }
-    public void BakeButton() //need to set it to be disabled if u continue adding ingredients  or un add ingredients
+    public void BakeButton()
     {
         bakeButton.SetActive(true);
+
     }
     public void LoadWin()
     {
@@ -96,4 +50,5 @@ public class IngredientSelector : MonoBehaviour
         mergeCanvas.SetActive(false);
         GameData.gameWon = true;
     }
+
 }
