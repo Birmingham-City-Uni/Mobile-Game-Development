@@ -4,15 +4,37 @@ public class ObstacleSpawner : MonoBehaviour
 {
     public GameObject obstaclePrefab;
 
+    [Header("Spawning")]
     public float spawnInterval = 1.5f;
+    public float minimumSpawnInterval = 0.7f;
     public float spawnY = 6f;
     public float laneDistance = 2f;
+
+    [Header("Difficulty")]
+    public float obstacleSpeed = 5f;
+    public float maximumObstacleSpeed = 10f;
+    public float difficultyIncrease = 0.1f;
 
     private float timer;
 
     void Update()
     {
+        // Gameplay is frozen during Game Over
+        if (Time.timeScale == 0f)
+            return;
+
         timer += Time.deltaTime;
+
+        // Gradually increase difficulty
+        spawnInterval = Mathf.Max(
+            minimumSpawnInterval,
+            spawnInterval - difficultyIncrease * Time.deltaTime
+        );
+
+        obstacleSpeed = Mathf.Min(
+            maximumObstacleSpeed,
+            obstacleSpeed + difficultyIncrease * Time.deltaTime
+        );
 
         if (timer >= spawnInterval)
         {
@@ -23,10 +45,8 @@ public class ObstacleSpawner : MonoBehaviour
 
     void SpawnObstacle()
     {
-        // Randomly choose left, middle or right
         int randomLane = Random.Range(0, 3);
 
-        // Lane positions: -2, 0, 2
         float spawnX = (randomLane - 1) * laneDistance;
 
         Vector3 spawnPosition = new Vector3(
@@ -35,10 +55,19 @@ public class ObstacleSpawner : MonoBehaviour
             0f
         );
 
-        Instantiate(
+        GameObject obstacle = Instantiate(
             obstaclePrefab,
             spawnPosition,
             Quaternion.identity
         );
+
+        // Set the speed for each new obstacle
+        ObstacleMovement movement =
+            obstacle.GetComponent<ObstacleMovement>();
+
+        if (movement != null)
+        {
+            movement.moveSpeed = obstacleSpeed;
+        }
     }
 }
