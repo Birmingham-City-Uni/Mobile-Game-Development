@@ -46,6 +46,7 @@ public class DotsManager : MonoBehaviour
     public void ResetDots()
     {
         Dots = 0;
+        DotMultipler = 1;
         DotsRounded = Mathf.RoundToInt(Dots);
         DisplayDots();
     }

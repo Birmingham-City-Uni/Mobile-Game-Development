@@ -7,7 +7,6 @@ public class ExpandableShop : MonoBehaviour
     Vector2 EndPos; 
     [SerializeField] AnimationCurve AnimationCurve; 
     [SerializeField] GameObject Canvas; 
-    float CanvasHeight; 
 
     RectTransform RectTransform; 
     float EndTime; 
@@ -18,14 +17,16 @@ public class ExpandableShop : MonoBehaviour
 
     void Awake()
     {
-        CanvasHeight = Canvas.GetComponent<RectTransform>().rect.height; 
-        LastKeyFrame();
         RectTransform = GetComponent<RectTransform>();
-        CalculatePositions();
+        LastKeyFrame();
     }
 
     private void Start()
     {
+        UnityEngine.Canvas.ForceUpdateCanvases();
+
+        CalculatePositions();
+
         RectTransform.anchoredPosition = StartingPos;
     }
 
@@ -70,30 +71,21 @@ public class ExpandableShop : MonoBehaviour
         IsOpen = false;
     }
 
-    // This function is a makeshift fix for not being able to correctly position the shop according to different screen sizes
+    // This function uses the parent canvas's size to calculate the shop open and close heights dependant on the canvas height for different screen sizes
     void CalculatePositions()
     {
-        CanvasHeight = Canvas.GetComponent<RectTransform>().rect.height; 
+        RectTransform ParentRect = RectTransform.parent as RectTransform;
 
-        if (CanvasHeight < 1650)
-        {
-            StartingPos = new Vector2(0, CanvasHeight * 0.01f + -CanvasHeight); 
-        }
-        else if (CanvasHeight >= 1650 && CanvasHeight < 2000)
-        {
-            StartingPos = new Vector2(0, CanvasHeight * 0.125f + -CanvasHeight); 
-        }
-        else if (CanvasHeight >= 2000 && CanvasHeight < 2400)
-        {
-            StartingPos = new Vector2(0, CanvasHeight * 0.21f + -CanvasHeight); 
-        }
-        else if (CanvasHeight >= 2400)
-        {
-            StartingPos = new Vector2(0, CanvasHeight * 0.3f + -CanvasHeight); 
-        }
+        float ParentHeight = ParentRect.rect.height;
+        float ShopHeight = RectTransform.rect.height;
 
-        EndPos = new Vector2(0, (-CanvasHeight / 2) + (CanvasHeight * 0.30f)); 
-        Debug.Log("StartingPos: " + StartingPos + " EndPos: " + EndPos); 
+        float ClosedVisibleHeight = ParentHeight * 0.14f;
+        float OpenVisibleHeight = ParentHeight * 0.75f;
+
+        float AnchorOffset = (ShopHeight - ParentHeight) / 2;
+
+        StartingPos = new Vector2(0, -(ParentHeight + ShopHeight) / 2 + ClosedVisibleHeight);
+        EndPos = new Vector2(0, -(ParentHeight + ShopHeight) / 2 + OpenVisibleHeight);
     }
 
     // Finds the last key frame in the animation curve

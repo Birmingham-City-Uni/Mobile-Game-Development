@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoundsSO
   RoundNum: 8
   TargetSixes: 10
-  MaxRolls: 70
+  MaxRolls: 25
   ResetSixesOnMiss: 0
   DecreaseStreakOnMiss: 0
   RetainStreakOnMiss: 1

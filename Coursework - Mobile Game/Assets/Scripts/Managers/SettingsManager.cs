@@ -19,7 +19,6 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] HapticManager HapticManager;
     [SerializeField] RollManager RollManager;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         SwipeRollEnabled = SwipeRoll.GetComponent<UnityEngine.UI.Toggle>().isOn; 
