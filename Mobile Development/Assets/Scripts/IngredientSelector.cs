@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 public class IngredientSelector : MonoBehaviour
 {
-    public bool flipFlop;
     public GameObject bakeButton;
     public GameObject mergeCanvas;
     public GameObject winCanvas;
@@ -12,7 +11,10 @@ public class IngredientSelector : MonoBehaviour
     public bool selectedEgg;
     void Start()
     {
-
+        Debug.Log($"Needs: Flour={GameData.needsFlour}, Yeast={GameData.needsYeast}, Egg={GameData.needsEgg} | \" +\r\n        $\"Selected: Flour={selectedFlour}, Yeast={selectedYeast}, Egg={selectedEgg} | \" +\r\n ");
+        selectedEgg = false;
+        selectedFlour = false;
+        selectedYeast = false;
     }
     void Update()
     {
@@ -27,7 +29,7 @@ public class IngredientSelector : MonoBehaviour
             }
         }
     }
-    public void SetFlour() // in the future seperat the set ingredients script from the bake button & win script
+    public void SetFlour()
     {
         selectedFlour = !selectedFlour;
     }
@@ -39,10 +41,10 @@ public class IngredientSelector : MonoBehaviour
     {
         selectedEgg = !selectedEgg;
     }
+
     public void BakeButton()
     {
         bakeButton.SetActive(true);
-
     }
     public void LoadWin()
     {
