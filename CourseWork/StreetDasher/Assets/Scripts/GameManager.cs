@@ -1,23 +1,78 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    [Header("UI Panels")]
+    // References to the UI panels for main menu, pause, and game over
+    public GameObject mainMenuPanel;
+    public GameObject pausePanel;
     public GameObject gameOverPanel;
+    public GameObject pauseButton;
+
+    [Header("Score")]
+    public ScoreManager scoreManager;
+    public TextMeshProUGUI finalScoreText;
 
     private bool isGameOver = false;
+    private bool isPlaying = false;
+    private bool isPaused = false;
 
     void Awake()
     {
         Instance = this;
-        Time.timeScale = 1f;
     }
 
     void Start()
     {
+        // Start at the main menu
+        Time.timeScale = 0f;
+        // Ensure the correct panels are active at the start
+
+        mainMenuPanel.SetActive(true);
+        pausePanel.SetActive(false);
         gameOverPanel.SetActive(false);
+        pauseButton.SetActive(false);
+    }
+
+    public void StartGame() 
+    {
+        isPlaying = true;
+        isPaused = false;
+        // Hide the main menu and pause panels, show the pause button
+
+        mainMenuPanel.SetActive(false);
+        pausePanel.SetActive(false);
+        pauseButton.SetActive(true);
+        // Resume the game time
+        Time.timeScale = 1f;
+    }
+
+    public void PauseGame()
+    {
+        if (!isPlaying || isGameOver)
+            return;
+
+        isPaused = true;
+        pausePanel.SetActive(true);
+        pauseButton.SetActive(false);
+
+        Time.timeScale = 0f;
+    }
+
+    public void ResumeGame()
+    {
+        if (!isPaused)
+            return;
+
+        isPaused = false;
+        pausePanel.SetActive(false);
+        pauseButton.SetActive(true);
+
+        Time.timeScale = 1f;
     }
 
     public void GameOver()
@@ -26,9 +81,17 @@ public class GameManager : MonoBehaviour
             return;
 
         isGameOver = true;
+        isPlaying = false;
+        isPaused = false;
+
+        // Show final score
+        finalScoreText.text =
+            "Final Score: " + scoreManager.CurrentScore;
+
+        pausePanel.SetActive(false);
+        pauseButton.SetActive(false);
         gameOverPanel.SetActive(true);
 
-        // Freeze gameplay
         Time.timeScale = 0f;
     }
 
