@@ -1,7 +1,4 @@
-using System;
 using TMPro;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class DotsManager : MonoBehaviour
@@ -16,6 +13,7 @@ public class DotsManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Dots = SaveManager.Data.Dots;
         DisplayDots();
     }
 
@@ -30,12 +28,15 @@ public class DotsManager : MonoBehaviour
     {
         Dots = Dots + (Outcome * DotMultipler);
         DotsRounded = Mathf.RoundToInt(Dots);
+
+        SaveManager.Change(data => data.Dots = DotsRounded);
     }
 
     public void SubtractDots(int Num)
     {
         Dots = Dots - Num;
         DotsRounded = Mathf.RoundToInt(Dots);
+        SaveManager.Change(data => data.Dots = DotsRounded);
     }
 
     public void DisplayDots()
@@ -48,6 +49,7 @@ public class DotsManager : MonoBehaviour
         Dots = 0;
         DotMultipler = 1;
         DotsRounded = Mathf.RoundToInt(Dots);
+        SaveManager.Change(data => data.Dots = DotsRounded);
         DisplayDots();
     }
 }

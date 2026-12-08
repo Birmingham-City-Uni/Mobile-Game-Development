@@ -7,7 +7,7 @@ public class RoundManager : MonoBehaviour
 
     [SerializeField] RoundsSO[] Tier1Rounds;
     RoundsSO CurrentRound;
-    int CurrentRoundIndex;
+    int CurrentRoundIndex = 0;
     int CurrentTierIndex = 0;
     int SixesRolled;
     int RollsUsed;
@@ -21,7 +21,12 @@ public class RoundManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        CurrentRoundIndex = 0;
+        CurrentRoundIndex = SaveManager.Data.CurrentRoundIndex;
+        CurrentTierIndex = SaveManager.Data.CurrentTierIndex;
+
+        SixesRolled = SaveManager.Data.TotalSixes;
+        RollsUsed = SaveManager.Data.CurrentRolls;
+
         CurrentRound = Tier1Rounds[CurrentRoundIndex];
 
         NewRound();
@@ -51,16 +56,19 @@ public class RoundManager : MonoBehaviour
         }
 
         RollsUsed++;
+        SaveManager.Change(data => { data.CurrentRolls = RollsUsed;});
         RollsRemaining--;
 
         if (Result == 6)
         {
             SixesRolled++;
+            SaveManager.Change(data => { data.TotalSixes = SixesRolled; });
         }
 
         if (Result == 12)
         {
             SixesRolled += 2;
+            SaveManager.Change(data => { data.TotalSixes = SixesRolled; });
         }
 
         RollsUI.text = RollsRemaining.ToString();
@@ -68,6 +76,8 @@ public class RoundManager : MonoBehaviour
         if (SixesRolled >= CurrentRound.TargetSixes)
         {
             CurrentRoundIndex++;
+
+            SaveManager.Change(data => { data.CurrentRoundIndex = CurrentRoundIndex; data.CurrentTierIndex = CurrentTierIndex; });
 
             if (CurrentRoundIndex >= Tier1Rounds.Length)
             {

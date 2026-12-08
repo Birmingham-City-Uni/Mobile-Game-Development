@@ -14,6 +14,7 @@ public class RoundUpgradeManager : MonoBehaviour
     public int WeightedDotsCost = 20;
     float WeightedDotsCostMultiplier = 1.3f;
     public TextMeshProUGUI WeightedDotsCostUI;
+    public int WeightedDotsLevel = 1;
 
 
     [Header("Spare Rolls")]
@@ -23,6 +24,7 @@ public class RoundUpgradeManager : MonoBehaviour
     public int SpareRollsCost = 40;
     float SpareRollsCostMultiplier = 1.35f;
     public TextMeshProUGUI SpareRollsCostUI;
+    public int SpareRollsLevel = 1;
 
 
     [Header("Tip Over")]
@@ -32,6 +34,7 @@ public class RoundUpgradeManager : MonoBehaviour
     public int TipOverCost = 75;
     float TipOverCostMultiplier = 1.45f;
     public TextMeshProUGUI TipOverCostUI;
+    public int TipOverLevel = 1;
 
 
     [Header("Twin Six")]
@@ -41,6 +44,7 @@ public class RoundUpgradeManager : MonoBehaviour
     public int TwinSixCost = 90;
     float TwinSixCostMultiplier = 1.5f;
     public TextMeshProUGUI TwinSixCostUI;
+    public int TwinSixLevel = 1;
 
 
     [Header("Dots Boost")]
@@ -50,6 +54,7 @@ public class RoundUpgradeManager : MonoBehaviour
     public int DotsBoostCost = 15;
     float DotsBoostCostMultiplier = 1.22f;
     public TextMeshProUGUI DotsBoostCostUI;
+    public int DotsBoostLevel = 1;
 
     private void Awake()
     {
@@ -68,6 +73,7 @@ public class RoundUpgradeManager : MonoBehaviour
             DotsManager.DisplayDots();
 
             WeightedDotsCost = Mathf.RoundToInt(WeightedDotsCost * WeightedDotsCostMultiplier);
+            WeightedDotsLevel++;    
             UpdateUpgradeUI();
         }
     }
@@ -83,6 +89,7 @@ public class RoundUpgradeManager : MonoBehaviour
 
             SpareRollsCost = Mathf.RoundToInt(SpareRollsCost * SpareRollsCostMultiplier);
             RoundManager.AddRolls();
+            SpareRollsLevel++;
             UpdateUpgradeUI();
         }
     }
@@ -97,6 +104,7 @@ public class RoundUpgradeManager : MonoBehaviour
             DotsManager.DisplayDots();
 
             TipOverCost = Mathf.RoundToInt(TipOverCost * TipOverCostMultiplier);
+            TipOverLevel++;
             UpdateUpgradeUI();
         }
     }
@@ -111,6 +119,7 @@ public class RoundUpgradeManager : MonoBehaviour
             DotsManager.DisplayDots();
 
             TwinSixCost = Mathf.RoundToInt(TwinSixCost * TwinSixCostMultiplier);
+            TwinSixLevel++;
             UpdateUpgradeUI();
         }
     }
@@ -126,6 +135,7 @@ public class RoundUpgradeManager : MonoBehaviour
             DotsManager.DisplayDots();
 
             DotsBoostCost = Mathf.RoundToInt(DotsBoostCost * DotsBoostCostMultiplier);
+            DotsBoostLevel++;
             UpdateUpgradeUI();
         }  
 
@@ -139,6 +149,13 @@ public class RoundUpgradeManager : MonoBehaviour
         TipOverPercentage = 0;
         TwinSixPercentage = 0;
         DotsBoostMultiplier = 1f;
+
+        WeightedDotsLevel = 1;
+        SpareRollsLevel = 1;
+        TipOverLevel = 1;
+        TwinSixLevel = 1;
+        DotsBoostLevel = 1;
+
         DotsManager.ResetDots();
         UpdateUpgradeUI();
     }

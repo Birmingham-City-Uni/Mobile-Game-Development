@@ -6467,6 +6467,7 @@ GameObject:
   - component: {fileID: 1588811296}
   - component: {fileID: 1588811297}
   - component: {fileID: 1588811298}
+  - component: {fileID: 1588811299}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -6600,22 +6601,41 @@ MonoBehaviour:
   WeightedDotsMultiplierUI: {fileID: 1314596359}
   WeightedDotsCost: 20
   WeightedDotsCostUI: {fileID: 1752464916}
+  WeightedDotsLevel: 1
   ExtraRolls: 0
   SpareRollsIncreaseUI: {fileID: 925690921}
   SpareRollsCost: 40
   SpareRollsCostUI: {fileID: 164745967}
+  SpareRollsLevel: 1
   TipOverPercentage: 0
   TipOverPercentageUI: {fileID: 572759054}
   TipOverCost: 75
   TipOverCostUI: {fileID: 249032221}
+  TipOverLevel: 1
   TwinSixPercentage: 0
   TwinSixPercentageUI: {fileID: 805542760}
   TwinSixCost: 90
   TwinSixCostUI: {fileID: 1550468828}
+  TwinSixLevel: 1
   DotsBoostMultiplier: 1
   DotsBoostMultiplierUI: {fileID: 438227828}
   DotsBoostCost: 15
   DotsBoostCostUI: {fileID: 937626804}
+  DotsBoostLevel: 1
+--- !u!114 &1588811299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588811289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6865ab2ca5d60164ca9711c91f9314f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveManager
+  slot: 1
+  writeInBackground: 0
 --- !u!1 &1595692667
 GameObject:
   m_ObjectHideFlags: 0
