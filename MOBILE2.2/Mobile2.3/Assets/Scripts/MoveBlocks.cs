@@ -39,7 +39,7 @@ public class MoveBlocks : MonoBehaviour
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = Input.mousePosition;
+        transform.position = eventData.position;
     }
 
 
