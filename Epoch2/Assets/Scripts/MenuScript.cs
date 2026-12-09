@@ -14,10 +14,12 @@ public class MenuScript : MonoBehaviour
 
     void Start() {
         currentScene = SceneManager.GetActiveScene();
+        GameManager.Singleton.gameState = GameState.TitleScreen; 
     }
 
     public void Play() {
         SceneManager.LoadScene("scenePlayer", LoadSceneMode.Single);
+        GameManager.Singleton.gameState = GameState.Running; 
     }
     public void Settings() {
         GameManager.Singleton.settingsMenu.SetActive(true);
