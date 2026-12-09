@@ -1,5 +1,4 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class RoundManager : MonoBehaviour
@@ -29,7 +28,17 @@ public class RoundManager : MonoBehaviour
 
         CurrentRound = Tier1Rounds[CurrentRoundIndex];
 
-        NewRound();
+        if (CurrentRoundIndex == 0 && CurrentTierIndex == 0 && RollsUsed == 0)
+        {
+            FirstRound();
+        }
+        else
+        {
+            RollsRemaining = CurrentRound.MaxRolls - RollsUsed;
+            TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
+            RollsUI.text = RollsRemaining.ToString();
+            Update6Text();
+        }
     }
 
     void NewRound()
@@ -38,12 +47,27 @@ public class RoundManager : MonoBehaviour
         RollsUsed = 0;
         RollsRemaining = CurrentRound.MaxRolls;
 
+        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.CurrentRolls = RollsUsed;});
+
         TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
 
         RollsUI.text = RollsRemaining.ToString();
         Update6Text();
         RoundUpgradeManager.ResetUpgrades();
 
+    }
+
+    void FirstRound()
+    {
+        SixesRolled = 0;
+        RollsUsed = 0;
+        SaveManager.Change(data => { data.TotalSixes = SixesRolled; data.CurrentRolls = RollsUsed; });
+
+        RollsRemaining = CurrentRound.MaxRolls;
+        TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
+        RollsUI.text = RollsRemaining.ToString();
+        Update6Text();
+        RoundUpgradeManager.ResetUpgrades();
     }
 
     public void ProcessRoll(int Result)
@@ -94,7 +118,7 @@ public class RoundManager : MonoBehaviour
 
     public void Update6Text()
     {
-        SixesUI.text = SixesRolled.ToString() + "/10";
+        SixesUI.text = SixesRolled.ToString() + "/" + CurrentRound.TargetSixes;
     }
 
     public void AddRolls()

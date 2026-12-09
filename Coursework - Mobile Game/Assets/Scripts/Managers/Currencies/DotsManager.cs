@@ -14,13 +14,8 @@ public class DotsManager : MonoBehaviour
     void Start()
     {
         Dots = SaveManager.Data.Dots;
+        DotsRounded = Mathf.RoundToInt(Dots);
         DisplayDots();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     // This function calculates the dots to be awarded to the player based off the predetermined outcome
@@ -36,6 +31,7 @@ public class DotsManager : MonoBehaviour
     {
         Dots = Dots - Num;
         DotsRounded = Mathf.RoundToInt(Dots);
+
         SaveManager.Change(data => data.Dots = DotsRounded);
     }
 
@@ -49,7 +45,9 @@ public class DotsManager : MonoBehaviour
         Dots = 0;
         DotMultipler = 1;
         DotsRounded = Mathf.RoundToInt(Dots);
+
         SaveManager.Change(data => data.Dots = DotsRounded);
+
         DisplayDots();
     }
 }
