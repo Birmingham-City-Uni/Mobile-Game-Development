@@ -175,6 +175,7 @@ public class Player : MonoBehaviour
 
     public bool TryLockOn(Entity target) {
         Vector3 delta = target.transform.position-(transform.position+shipOffset+new Vector3(inputDirection.x*2f,0,0));
+        if (delta.z < 0) return false; // behind
         delta = new Vector3(delta.x*10,delta.y,delta.z); // transform delta X
 
         float SQRDistance = delta.sqrMagnitude;
