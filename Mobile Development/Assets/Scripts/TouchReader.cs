@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
@@ -8,7 +9,8 @@ public class TouchReader : MonoBehaviour
     void OnEnable() => EnhancedTouchSupport.Enable();
     void OnDisable() => EnhancedTouchSupport.Disable();
     public GameObject swipeMarker;
-
+    const float MinSwipeDp = 50f;     
+    const float MaxSwipeTime = 0.6f;  
     void Update()
     {
         foreach (var touch in Touch.activeTouches)
@@ -18,8 +20,6 @@ public class TouchReader : MonoBehaviour
             CheckSwipe(touch);
         }
     }
-    const float MinSwipeDp = 50f;     // how far
-    const float MaxSwipeTime = 0.4f;  // how fast
 
     private void CheckSwipe(Touch touch)
     {
@@ -34,7 +34,12 @@ public class TouchReader : MonoBehaviour
         float distanceDp = delta.magnitude / (dpi / 160f);
         float time = (float)(touch.time - touch.startTime);
 
-        if (distanceDp < MinSwipeDp || time > MaxSwipeTime)
+        if (distanceDp < MinSwipeDp)
+        {
+            GetClickedObj(touch.screenPosition);
+            return;
+        }
+        if (time > MaxSwipeTime)
         {
             return;
         }
@@ -61,21 +66,33 @@ public class TouchReader : MonoBehaviour
         Vector3 startScreenPosition = touch.startScreenPosition;
         Vector3 endScreenPosition = touch.screenPosition;
 
-        float cameraDistance = -mainCamera.transform.position.z;
+        float cameraLocation = -mainCamera.transform.position.z;
 
-        startScreenPosition.z = cameraDistance;
-        endScreenPosition.z = cameraDistance;
+        startScreenPosition.z = cameraLocation;
+        endScreenPosition.z = cameraLocation;
 
         Vector3 startWorldPosition = mainCamera.ScreenToWorldPoint(startScreenPosition);
-
         Vector3 endWorldPosition = mainCamera.ScreenToWorldPoint(endScreenPosition);
-
         startWorldPosition.z = 0f;
         endWorldPosition.z = 0f;
 
-        Instantiate(swipeMarker, startWorldPosition, Quaternion.identity);
+        Instantiate(swipeMarker, startWorldPosition, Quaternion.identity); // spawns a marker where the players swipe begins and ends for dev use
         Instantiate(swipeMarker, endWorldPosition, Quaternion.identity);
-
-        Debug.Log($"Swipe direction: {direction}");
     }
+    private void GetClickedObj(Vector2 screenPosition)
+    {
+        Camera mainCamera = Camera.main;
+        Vector3 clickPosition = mainCamera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -mainCamera.transform.position.z)); // gets the location of where the player clicks on the screen
+        Collider2D hitCollider = Physics2D.OverlapPoint(clickPosition); // gets any collider2Ds that are overlapping where the player pressed
+        if (hitCollider != null) //detects if the player clicks on anything with a collider and returns the items name
+        {
+            GameObject clickedObject = hitCollider.gameObject; 
+            Debug.Log($"Clicked {clickedObject.name}");
+        }
+    }
+    // next need to do if the player clicks on an ingredient for a duration of time, highlights it (do something with the grid box?) and add it to a list of items last selected, limit of three before list and highlighting resets
+    // some sort of get parent, set parent gameobject opacity or something
+    // if next object clicked = previous objetc name then select as well
+    // if clicked 3, combine to make thingy
+    // drag should be able to move items to bottom screen box if held down longer than swipe
 }

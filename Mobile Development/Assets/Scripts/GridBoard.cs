@@ -4,7 +4,7 @@ public class GridBoard : MonoBehaviour
 {
     public int width;
     public int height;
-    private float tileSpacer = 0.6f;
+    private float tileSpacer = 0.8f;
     public GameObject tilePrefab;
     private GridTile[,] allTiles;
 
