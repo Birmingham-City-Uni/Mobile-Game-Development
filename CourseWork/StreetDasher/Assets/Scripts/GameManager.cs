@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [Header("Score")]
     public ScoreManager scoreManager;
     public TextMeshProUGUI finalScoreText;
+    public TextMeshProUGUI highScoreText;
 
     private bool isGameOver = false;
     private bool isPlaying = false;
@@ -84,9 +85,16 @@ public class GameManager : MonoBehaviour
         isPlaying = false;
         isPaused = false;
 
-        // Show final score
+        // Save the high score if a new record was reached
+        scoreManager.SaveHighScore();
+
+        // Display the score from this run
         finalScoreText.text =
             "Final Score: " + scoreManager.CurrentScore;
+
+        // Display the highest score achieved
+        highScoreText.text =
+            "Best Score: " + scoreManager.HighScore;
 
         pausePanel.SetActive(false);
         pauseButton.SetActive(false);

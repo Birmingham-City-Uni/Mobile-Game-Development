@@ -6,41 +6,56 @@ using TMPro;
 public class ScoreManager : MonoBehaviour
 {
     public TextMeshProUGUI scoreText;
-
     public float pointsPerSecond = 10f;
 
     private float score = 0f;
-    // Property to get the current score as an integer
+    private int highScore;
+
     public int CurrentScore
     {
         get { return Mathf.FloorToInt(score); }
     }
 
-    void Start() 
+    public int HighScore
     {
-        UpdateScoreText();
-        // Ensure the score text is visible at the start of the game
+        get { return highScore; }
+    }
 
+    void Start()
+    {
+        // Load previously saved high score
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
+
+        UpdateScoreText();
     }
 
     void Update()
     {
-        // Stops scoring when the game is paused
         if (Time.timeScale == 0f)
             return;
 
         score += pointsPerSecond * Time.deltaTime;
-
         UpdateScoreText();
+    }
+
+    public void SaveHighScore()
+    {
+        if (CurrentScore > highScore)
+        {
+            highScore = CurrentScore;
+
+            PlayerPrefs.SetInt("HighScore", highScore); // Save the new high score to PlayerPrefs
+            PlayerPrefs.Save();
+
+            Debug.Log("New High Score: " + highScore);
+        }
     }
 
     void UpdateScoreText()
     {
-        // Update the score text UI with the current score
         if (scoreText != null)
         {
             scoreText.text = "Score: " + CurrentScore;
-            
         }
     }
 }
