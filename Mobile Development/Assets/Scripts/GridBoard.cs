@@ -15,13 +15,11 @@ public class GridBoard : MonoBehaviour
     }
     private void SetUp()
     {
-        Debug.Log("setting up");
         for (int i = 0; i < width; i++)
         {
             for (int j = 0; j < height; j++)
             {
                 Vector2 tilePosition = (Vector2)transform.position + new Vector2(i*tileSpacer, j*tileSpacer);
-                Debug.Log("placing tile");
                 GameObject backgroundTile = Instantiate(tilePrefab, tilePosition, Quaternion.identity);
                 backgroundTile.transform.parent = this.transform;
                 backgroundTile.name = "(" + i + ", " + j + ")";

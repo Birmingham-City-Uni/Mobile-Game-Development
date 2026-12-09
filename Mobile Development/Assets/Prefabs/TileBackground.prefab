@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4e87ffac53c438449ca84a1f53557dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridTile
-  ingredients:
+  spawnedIngredients:
   - {fileID: 708616605081155137, guid: 00e719d1215740b459c0aeb9809bfe2b, type: 3}
   - {fileID: 5590740746127837067, guid: edca0a95e7b018640ac7c5e0fecaf672, type: 3}
   - {fileID: 8837000458940142971, guid: d966fb6ee47cee54381dfe0f5adf4d81, type: 3}
