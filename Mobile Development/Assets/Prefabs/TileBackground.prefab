@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7619431500160829228}
   - component: {fileID: 364212487147665812}
+  - component: {fileID: 3191668573751846364}
   m_Layer: 0
   m_Name: TileBackground
   m_TagString: Untagged
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1955448553306655712, guid: b67f56cbacd18d94ea22b291bcdf526a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -91,3 +92,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &3191668573751846364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8845430067750987227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4e87ffac53c438449ca84a1f53557dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridTile
+  ingredients:
+  - {fileID: 708616605081155137, guid: 00e719d1215740b459c0aeb9809bfe2b, type: 3}
+  - {fileID: 5590740746127837067, guid: edca0a95e7b018640ac7c5e0fecaf672, type: 3}
+  - {fileID: 8837000458940142971, guid: d966fb6ee47cee54381dfe0f5adf4d81, type: 3}
+  - {fileID: 8853296729958745780, guid: f8b219021fbbac548b801a17bbd28819, type: 3}
+  - {fileID: 88074454116578215, guid: 6f05a85d019ead54da5d3c940eea95b9, type: 3}
+  - {fileID: 3398355363085169919, guid: df90e9d283bf7c249b67ddc6b0a0a1eb, type: 3}
+  - {fileID: 2553585797838044354, guid: 563a13d11e51d1a49b799b510c905634, type: 3}
+  - {fileID: 6628515247064975461, guid: bc305a546d9034b4cb21393e72f29a19, type: 3}
+  - {fileID: 3200955615647793649, guid: 41f8616a9077c424c8a0c5d250055655, type: 3}

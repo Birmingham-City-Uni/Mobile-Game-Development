@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class GridTile : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject[] ingredients;
     void Start()
     {
-        
+        Initialise();
     }
 
-    // Update is called once per frame
     void Update()
     {
         
+    }
+    private void Initialise()
+    {
+        int ingredientToUse = Random.Range(0, ingredients.Length);
+        GameObject ingredient = Instantiate(ingredients[ingredientToUse], transform.position, Quaternion.identity);
+        ingredient.transform.parent = this.transform;
+        ingredient.name = this.gameObject.name;
     }
 }

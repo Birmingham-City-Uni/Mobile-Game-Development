@@ -22,7 +22,9 @@ public class GridBoard : MonoBehaviour
             {
                 Vector2 tilePosition = (Vector2)transform.position + new Vector2(i*tileSpacer, j*tileSpacer);
                 Debug.Log("placing tile");
-                GameObject backgroundTile = Instantiate(tilePrefab, tilePosition, Quaternion.identity, transform);
+                GameObject backgroundTile = Instantiate(tilePrefab, tilePosition, Quaternion.identity);
+                backgroundTile.transform.parent = this.transform;
+                backgroundTile.name = "(" + i + ", " + j + ")";
             }
         }
     }
