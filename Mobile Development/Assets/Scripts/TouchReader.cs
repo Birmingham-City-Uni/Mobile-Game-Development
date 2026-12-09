@@ -3,14 +3,14 @@ using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
- 
+
 public class TouchReader : MonoBehaviour
 {
     void OnEnable() => EnhancedTouchSupport.Enable();
     void OnDisable() => EnhancedTouchSupport.Disable();
     public GameObject swipeMarker;
-    const float MinSwipeDp = 50f;     
-    const float MaxSwipeTime = 0.6f;  
+    const float MinSwipeDp = 50f;
+    const float MaxSwipeTime = 0.6f;
     void Update()
     {
         foreach (var touch in Touch.activeTouches)
@@ -86,13 +86,49 @@ public class TouchReader : MonoBehaviour
         Collider2D hitCollider = Physics2D.OverlapPoint(clickPosition); // gets any collider2Ds that are overlapping where the player pressed
         if (hitCollider != null) //detects if the player clicks on anything with a collider and returns the items name
         {
-            GameObject clickedObject = hitCollider.gameObject; 
-            Debug.Log($"Clicked {clickedObject.name}");
+
+            GameObject clickedObject = hitCollider.gameObject;
+            GameObject parentObject = clickedObject.transform.parent.gameObject;
+
+            Debug.Log("Clicked " + clickedObject.name);
+            Debug.Log("Parent " + parentObject.name);
+
+            GridTile gridTile = clickedObject.GetComponentInParent<GridTile>();
+            
+
+            if (gridTile != null)
+            {
+               
+                
+                if (gridTile.tileSelected && BoardData.lastPressedName == "none")
+                {
+                    BoardData.lastX = gridTile.gridSpaceX;
+                    BoardData.lastY = gridTile.gridSpaceY;
+                    BoardData.lastPressedName = clickedObject.name;
+                    BoardData.totalPressed++;
+                }
+                if (gridTile.tileSelected && BoardData.lastPressedName == clickedObject.name && Mathf.Abs(BoardData.lastX - gridTile.gridSpaceX) <= 1 && Mathf.Abs(BoardData.lastY - gridTile.gridSpaceY) <= 1)
+                {
+                    BoardData.lastX = gridTile.gridSpaceX;
+                    BoardData.lastY = gridTile.gridSpaceY;
+                    BoardData.lastPressedName = clickedObject.name;
+                    BoardData.totalPressed++;
+                }
+                if (gridTile.tileSelected && BoardData.totalPressed > 3)
+                {
+                    BoardData.totalPressed = 0;
+                    BoardData.lastX = 20;
+                    BoardData.lastY = 20;
+                    gridTile.tileSelected = false;
+                    BoardData.lastPressedName = "none";
+
+                }
+            }
         }
+        // next need to do if the player clicks on an ingredient for a duration of time, highlights it (do something with the grid box?) and add it to a list of items last selected, limit of three before list and highlighting resets
+        // some sort of get parent, set parent gameobject opacity or something
+        // if next object clicked = previous objetc name then select as well
+        // if clicked 3, combine to make thingy
+        // drag should be able to move items to bottom screen box if held down longer than swipe
     }
-    // next need to do if the player clicks on an ingredient for a duration of time, highlights it (do something with the grid box?) and add it to a list of items last selected, limit of three before list and highlighting resets
-    // some sort of get parent, set parent gameobject opacity or something
-    // if next object clicked = previous objetc name then select as well
-    // if clicked 3, combine to make thingy
-    // drag should be able to move items to bottom screen box if held down longer than swipe
 }

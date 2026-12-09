@@ -5,10 +5,15 @@ using UnityEngine.Rendering;
 public class GridTile : MonoBehaviour
 {
     public List<GameObject> spawnedIngredients = new();
+    private SpriteRenderer spriteRenderer;
+    public int gridSpaceX = 9;
+    public int gridSpaceY = 9;
+    public bool tileSelected = false ;
     //use gamedata to check upgrades owned and update ingredients list in start
     void Start()
     { // starting ingredients: Flour, Yeast, Egg   Upgrade 1: Milk, Sugar, Butter   Upgrade 2: Chocolate, Strawberry, Apple
         // items are removed from spawn list depending on what upgrade the player has, which changes their ingredient options
+        spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("list length" + spawnedIngredients.Count);
         if (GameData.upgradeNum == 0)
         {
@@ -23,7 +28,16 @@ public class GridTile : MonoBehaviour
 
     void Update()
     {
-        
+        if (tileSelected)
+        {
+            spriteRenderer.color = Color.blue;
+            //transform.localScale = Vector3.one * 1.1f;
+        }
+        if (!tileSelected)
+        {
+            spriteRenderer.color = Color.white;
+            //transform.localScale = Vector3.one;
+        }
     }
     private void Initialise()
     {

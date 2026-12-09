@@ -5,7 +5,7 @@ public class GameData : MonoBehaviour
 {
     [Header("Order Variables")]
     public static int playerMoney = 0;
-    public static int upgradeNum = 1;
+    public static int upgradeNum = 2;
     public static bool gameWon = false;
     public static Sprite orderImage;
     public static string orderName;
