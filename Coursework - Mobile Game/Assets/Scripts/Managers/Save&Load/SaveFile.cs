@@ -72,8 +72,6 @@ public static class SaveFile
             try
             {
                 var data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(path));
-                Debug.Log($"[SAVE TEST] Reading {path}");
-                Debug.Log($"[SAVE TEST] Dots inside file: {data.Dots}");
 
 
 

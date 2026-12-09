@@ -22,12 +22,12 @@ public class GameSaveData
 
 
     // Game Progres
-    public int CurrentRoundIndex = 0; // Done
-    public int CurrentTierIndex = 0; // Done
-    public int Dots = 0; // Done
+    public int CurrentRoundIndex = 0; 
+    public int CurrentTierIndex = 0; 
+    public int Dots = 0; 
     public int Coins = 0;
-    public int TotalSixes = 0; // Done
-    public int CurrentRolls = 0; // Done
+    public int TotalSixes = 0; 
+    public int CurrentRolls = 0; 
 
     // Upgrades
     public List<UpgradeSaveData> Upgrades = new List<UpgradeSaveData>();

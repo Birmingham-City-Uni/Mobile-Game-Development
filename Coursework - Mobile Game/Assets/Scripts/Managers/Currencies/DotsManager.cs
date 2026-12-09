@@ -6,7 +6,7 @@ public class DotsManager : MonoBehaviour
 
     public float Dots;
     int DotsRounded;
-    public float DotMultipler;
+    public float DotMultiplier;
     [SerializeField] TextMeshProUGUI DotsUI;
 
 
@@ -21,7 +21,7 @@ public class DotsManager : MonoBehaviour
     // This function calculates the dots to be awarded to the player based off the predetermined outcome
     public void CalculateDots(int Outcome) 
     {
-        Dots = Dots + (Outcome * DotMultipler);
+        Dots = Dots + (Outcome * DotMultiplier);
         DotsRounded = Mathf.RoundToInt(Dots);
 
         SaveManager.Change(data => data.Dots = DotsRounded);
@@ -43,7 +43,7 @@ public class DotsManager : MonoBehaviour
     public void ResetDots()
     {
         Dots = 0;
-        DotMultipler = 1;
+        DotMultiplier = 1;
         DotsRounded = Mathf.RoundToInt(Dots);
 
         SaveManager.Change(data => data.Dots = DotsRounded);

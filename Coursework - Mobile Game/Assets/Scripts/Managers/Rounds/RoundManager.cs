@@ -6,11 +6,11 @@ public class RoundManager : MonoBehaviour
 
     [SerializeField] RoundsSO[] Tier1Rounds;
     RoundsSO CurrentRound;
-    int CurrentRoundIndex = 0;
-    int CurrentTierIndex = 0;
-    int SixesRolled;
-    int RollsUsed;
-    int RollsRemaining;
+    public int CurrentRoundIndex = 0;
+    public int CurrentTierIndex = 0;
+    public int SixesRolled;
+    public int RollsUsed;
+    public int RollsRemaining;
     [SerializeField] TextMeshProUGUI RollsUI;
     [SerializeField] TextMeshProUGUI SixesUI;
     [SerializeField] TextMeshProUGUI TierRoundText;
@@ -123,7 +123,17 @@ public class RoundManager : MonoBehaviour
 
     public void AddRolls()
     {
-        RollsRemaining += 2;
+        RollsUsed -= 2;
         RollsUI.text = RollsRemaining.ToString();
+    }
+
+    public void UpdateRollsText()
+    {
+        RollsUI.text = RollsRemaining.ToString();
+    }
+
+    public void UpdateRoundText()
+    {
+        TierRoundText.text = $"Tier {CurrentTierIndex + 1} Round {CurrentRoundIndex + 1}";
     }
 }
