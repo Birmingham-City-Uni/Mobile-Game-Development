@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: dfa61899e7dcb494e83090f0c51af7e7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - MoneyRecieving: {fileID: 4305541499069126492, guid: 675bcc6fddb5cf547819ced0c765d1ab, type: 3}
+  - MoneySound: {fileID: 8300000, guid: dd32edc564f846d4cbd40af7c1d53c74, type: 3}
+  - hd2: {fileID: -4665233746607065883, guid: d74084922a46dcb4eaa4d877206b635b, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
