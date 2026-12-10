@@ -7,7 +7,13 @@ public class MoveBlocks : MonoBehaviour
 {
 
     public Vector3 startPos;
-    public float snapDistance = 50f;
+    //public float snapDistance = 50f;
+
+    public BlockColour blockColour;
+    public StackingPoint currentpole;
+    public int currentSlot;
+
+    // what colur, pole, slot
 
 
 
@@ -30,6 +36,21 @@ public class MoveBlocks : MonoBehaviour
 
     public void OnPointerUp(PointerEventData eventData)
     {
+        StackingPoint targetPole = FindNearestPole();
+
+        int slot = targetPole.getNextEmptySlot();
+
+        transform.position = targetPole.snapPositions[slot].position;
+
+        currentpole.stack[slot] = blockColour.Empty;
+        //rmoving block
+
+        targetPole.stack[slot] = blockColour;
+        //add to new pole yay:)
+
+        currentpole = targetPole;
+        currentSlot = slot;
+
         Debug.Log("Block dropped");
         // snap to closest pole position
         // check if pole is full
@@ -43,7 +64,25 @@ public class MoveBlocks : MonoBehaviour
     }
 
 
+public StackingPoint FindNearestPole()
+    {
+        StackingPonit[] poles = FindObjectsOfType<StackingPonit>(FindObjectsSortMode.None);
 
+        StackingPonit nearestPole = null;
+
+        float nearestDistance = 200f;
+
+        foreach (StackingPonit pole in poles)
+        {
+            float distance = Vector3.Distance(transform.position, pole.transform.position);
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestPole = pole;
+            }
+        }
+        return nearestPole;
+    }
 
 
 
