@@ -17,6 +17,7 @@ public class WinLoseManager : MonoBehaviour
     {
         GameData.gameWon = false;
         GameData.playerMoney = GameData.playerMoney + GameData.orderPrice;
+        SaveSystem.SaveGame();
     }
     public void LoadOrderScreen()
     {

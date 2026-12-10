@@ -57,7 +57,6 @@ public class OrderSystem : MonoBehaviour
 
     void SetOrder()
     {
-        Debug.Log($"Running");
         foreach (var item in orderData)
         {
             if (item.itemID == orderNum)
@@ -79,5 +78,6 @@ public class OrderSystem : MonoBehaviour
                 orderSprite.sprite = GameData.orderImage;
             }
         }
+        SaveSystem.SaveGame();
     }
 }

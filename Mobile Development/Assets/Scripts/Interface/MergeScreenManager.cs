@@ -17,6 +17,7 @@ public class MergeScreenManager : MonoBehaviour
     }
     public void PauseClicked()
     {
+        SaveSystem.SaveGame();
         mergeCanvas.SetActive(false);
         Handheld.Vibrate();
         pauseCanvas.SetActive(true);

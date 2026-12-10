@@ -5,7 +5,7 @@ public class GameData : MonoBehaviour
 {
     [Header("Gameplay Variables")]
     public static int playerMoney = 0;
-    public static int upgradeNum = 2;
+    public static int upgradeNum = 0;
     public static bool gameWon = false;
     public static bool hasFlour;
     public static bool hasYeast;

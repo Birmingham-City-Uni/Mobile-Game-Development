@@ -4,7 +4,8 @@ public class MainMenuManager : MonoBehaviour
 {
     void Start()
     {
-        
+        //SaveSystem.DeleteSaveData();
+        SaveSystem.LoadGame();
     }
     void Update()
     {
