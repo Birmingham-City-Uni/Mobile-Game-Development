@@ -1,6 +1,7 @@
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.Tilemaps;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -11,6 +12,8 @@ public class TouchReader : MonoBehaviour
     public GameObject swipeMarker;
     const float MinSwipeDp = 50f;
     const float MaxSwipeTime = 0.6f;
+    private List<GridTile> selectedTiles = new();
+    private string selectedIngredient;
     void Update()
     {
         foreach (var touch in Touch.activeTouches)
@@ -18,6 +21,17 @@ public class TouchReader : MonoBehaviour
             if (touch.phase == TouchPhase.Began)
                 Debug.Log($"Finger {touch.finger.index} down");
             CheckSwipe(touch);
+        }
+        if (selectedTiles.Count >= 3)
+        {
+            Debug.Log("Three matching tiles selected!");
+            foreach (GridTile selectedTile in selectedTiles)
+            {
+                selectedTile.tileSelected = false;
+                selectedTile.RemoveIngredient();
+            }
+            ClearSelection();
+            return;
         }
     }
 
@@ -94,41 +108,85 @@ public class TouchReader : MonoBehaviour
             Debug.Log("Parent " + parentObject.name);
 
             GridTile gridTile = clickedObject.GetComponentInParent<GridTile>();
-            
+
 
             if (gridTile != null)
             {
-               
-                
-                if (gridTile.tileSelected && BoardData.lastPressedName == "none")
-                {
-                    BoardData.lastX = gridTile.gridSpaceX;
-                    BoardData.lastY = gridTile.gridSpaceY;
-                    BoardData.lastPressedName = clickedObject.name;
-                    BoardData.totalPressed++;
-                }
-                if (gridTile.tileSelected && BoardData.lastPressedName == clickedObject.name && Mathf.Abs(BoardData.lastX - gridTile.gridSpaceX) <= 1 && Mathf.Abs(BoardData.lastY - gridTile.gridSpaceY) <= 1)
-                {
-                    BoardData.lastX = gridTile.gridSpaceX;
-                    BoardData.lastY = gridTile.gridSpaceY;
-                    BoardData.lastPressedName = clickedObject.name;
-                    BoardData.totalPressed++;
-                }
-                if (gridTile.tileSelected && BoardData.totalPressed > 3)
-                {
-                    BoardData.totalPressed = 0;
-                    BoardData.lastX = 20;
-                    BoardData.lastY = 20;
-                    gridTile.tileSelected = false;
-                    BoardData.lastPressedName = "none";
-
-                }
+                TrySelectTile(gridTile);
             }
         }
-        // next need to do if the player clicks on an ingredient for a duration of time, highlights it (do something with the grid box?) and add it to a list of items last selected, limit of three before list and highlighting resets
-        // some sort of get parent, set parent gameobject opacity or something
-        // if next object clicked = previous objetc name then select as well
-        // if clicked 3, combine to make thingy
-        // drag should be able to move items to bottom screen box if held down longer than swipe
     }
+        private void TrySelectTile(GridTile tile)
+    {
+
+        if (selectedTiles.Contains(tile) && selectedTiles.Count == 1)
+        {
+            ClearSelection();
+            return;
+        }
+        if (selectedTiles.Contains(tile))
+        {
+            ClearSelection();
+            return;
+        }
+
+        if (selectedTiles.Count == 0)
+        {
+            selectedIngredient = tile.ingredientName;
+            tile.tileSelected = true;
+            selectedTiles.Add(tile);
+            return;
+        }
+        if (tile.ingredientName == selectedIngredient && selectedTiles.Count < 3)
+        {
+            tile.tileSelected = true;
+            selectedTiles.Add(tile);
+            return;
+        }
+        
+
+        if (tile.ingredientName != selectedIngredient)
+        {
+            ClearSelection();
+            return;
+        }
+
+        if (selectedTiles.Count >= 3)
+        {
+            Debug.Log("selected 3 matching tiles");
+            CollectIngredients();
+            foreach (GridTile selectedTile in selectedTiles)
+            {
+                selectedTile.tileSelected = false;
+                selectedTile.RemoveIngredient();
+            }
+            ClearSelection();
+            return;
+        }
+    }
+    private void ClearSelection()
+    {
+
+        foreach (GridTile selectedTile in selectedTiles)
+        {
+            selectedTile.tileSelected = false;
+        }
+        selectedTiles.Clear();
+        selectedIngredient = null;
+    }
+    private void CollectIngredients()
+    {
+        if (selectedIngredient == "Flour" && GameData.needsFlour)
+        {
+
+        }
+    }
+
+
+    // next need to do if the player clicks on an ingredient for a duration of time, highlights it (do something with the grid box?) and add it to a list of items last selected, limit of three before list and highlighting resets
+    // some sort of get parent, set parent gameobject opacity or something
+    // if next object clicked = previous objetc name then select as well
+    // if clicked 3, combine to make thingy
+    // drag should be able to move items to bottom screen box if held down longer than swipe
 }
+

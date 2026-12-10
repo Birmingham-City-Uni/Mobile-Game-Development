@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,4 +9,5 @@ public class BoardData : MonoBehaviour
     public static int lastX = 20;
     public static int lastY = 20;
     public static int totalPressed = 0;
+    
 }

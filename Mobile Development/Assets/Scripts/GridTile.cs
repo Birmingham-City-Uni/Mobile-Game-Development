@@ -6,8 +6,10 @@ public class GridTile : MonoBehaviour
 {
     public List<GameObject> spawnedIngredients = new();
     private SpriteRenderer spriteRenderer;
+    public GameObject ingredient;
     public int gridSpaceX = 9;
     public int gridSpaceY = 9;
+    public string ingredientName;
     public bool tileSelected = false ;
     //use gamedata to check upgrades owned and update ingredients list in start
     void Start()
@@ -42,8 +44,21 @@ public class GridTile : MonoBehaviour
     private void Initialise()
     {
         int ingredientToUse = Random.Range(0, spawnedIngredients.Count);
-        GameObject ingredient = Instantiate(spawnedIngredients[ingredientToUse], transform.position, Quaternion.identity);
+        ingredientName = spawnedIngredients[ingredientToUse].name;
+        ingredient = Instantiate(spawnedIngredients[ingredientToUse], transform.position, Quaternion.identity);
         ingredient.transform.parent = this.transform;
-        ingredient.name = spawnedIngredients[ingredientToUse].name; //this.gameObject.name + " "
+        ingredient.name = ingredientName; //this.gameObject.name + " "
+    }
+    public void RemoveIngredient()
+    {
+        if(ingredient == null)
+        {
+            return;
+        }
+
+        Destroy(ingredient);
+        ingredient = null;
+        ingredientName = null;
+        Initialise();
     }
 }
