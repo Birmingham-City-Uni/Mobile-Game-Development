@@ -3,10 +3,21 @@ using UnityEngine.UI;
 
 public class GameData : MonoBehaviour
 {
-    [Header("Order Variables")]
+    [Header("Gameplay Variables")]
     public static int playerMoney = 0;
     public static int upgradeNum = 2;
     public static bool gameWon = false;
+    public static bool hasFlour;
+    public static bool hasYeast;
+    public static bool hasEgg;
+    public static bool hasMilk;
+    public static bool hasButter;
+    public static bool hasSugar;
+    public static bool hasChocolate;
+    public static bool hasStrawberry;
+    public static bool hasApple;
+
+    [Header("Order Variables")]
     public static Sprite orderImage;
     public static string orderName;
     public static int orderPrice = 0;

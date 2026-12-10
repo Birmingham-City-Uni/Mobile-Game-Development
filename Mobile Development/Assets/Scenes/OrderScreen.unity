@@ -361,27 +361,27 @@ MonoBehaviour:
     totalIngredientNumber: 1
     Flour: 1
     Yeast: 1
-    Egg: 1
-    Milk: 1
-    Butter: 1
-    Sugar: 1
-    Chocolate: 1
-    Strawberry: 1
-    Apple: 1
+    Egg: 0
+    Milk: 0
+    Butter: 0
+    Sugar: 0
+    Chocolate: 0
+    Strawberry: 0
+    Apple: 0
   - itemName: Bagel
     itemID: 1
     itemImage: {fileID: -1231356082813145520, guid: 8325e426ce0e7b74a929c65abf8e36d7, type: 3}
     itemPrice: 2000
     totalIngredientNumber: 2
     Flour: 1
-    Yeast: 1
+    Yeast: 0
     Egg: 1
-    Milk: 1
-    Butter: 1
-    Sugar: 1
-    Chocolate: 1
-    Strawberry: 1
-    Apple: 1
+    Milk: 0
+    Butter: 0
+    Sugar: 0
+    Chocolate: 0
+    Strawberry: 0
+    Apple: 0
   orderNum: 0
   orderSprite: {fileID: 1086027398}
   coins: {fileID: 1299689923}

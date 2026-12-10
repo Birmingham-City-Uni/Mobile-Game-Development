@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1955448553306655712, guid: b67f56cbacd18d94ea22b291bcdf526a, type: 3}
+  m_Sprite: {fileID: 7482667652216324306, guid: 9425f6e0a9985f649af9e4f485d10bca, type: 3}
   m_Color: {r: 1, g: 0.78882444, b: 0.5424528, a: 0.19607843}
   m_FlipX: 0
   m_FlipY: 0
@@ -114,3 +114,8 @@ MonoBehaviour:
   - {fileID: 2553585797838044354, guid: 563a13d11e51d1a49b799b510c905634, type: 3}
   - {fileID: 6628515247064975461, guid: bc305a546d9034b4cb21393e72f29a19, type: 3}
   - {fileID: 3200955615647793649, guid: 41f8616a9077c424c8a0c5d250055655, type: 3}
+  ingredient: {fileID: 0}
+  gridSpaceX: 9
+  gridSpaceY: 9
+  ingredientName: 
+  tileSelected: 0

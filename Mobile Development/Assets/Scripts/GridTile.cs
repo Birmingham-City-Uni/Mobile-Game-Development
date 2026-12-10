@@ -32,7 +32,7 @@ public class GridTile : MonoBehaviour
     {
         if (tileSelected)
         {
-            spriteRenderer.color = Color.blue;
+            spriteRenderer.color = Color.lightBlue;
             //transform.localScale = Vector3.one * 1.1f;
         }
         if (!tileSelected)
