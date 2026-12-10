@@ -24,5 +24,6 @@ public class ButtonPress : MonoBehaviour
     {
         Debug.Log("Play button clicked");
         SceneManager.LoadScene("level1");
+        Handheld.Vibrate();
     }
 }
