@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9060348387093481386}
   - component: {fileID: 2793196807877322155}
-  - component: {fileID: 4213497173354240360}
+  - component: {fileID: 3051480039374489449}
   - component: {fileID: 6554732915609060627}
   - component: {fileID: 5238646025758525353}
   - component: {fileID: 8068982786592624934}
@@ -95,7 +95,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4213497173354240360
+--- !u!114 &3051480039374489449
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -104,15 +104,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 2667896736949606481}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03d126668f63f5c4daf414611bac28ef, type: 3}
+  m_Script: {fileID: 11500000, guid: 2028e1ace39e9a64b9a11e6bcf16ddf6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasicShooterEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::FloaterEnemy
   canLockOn: 1
   health: 10
   velocity: {x: 0, y: 0, z: -3}
   projectile: {fileID: 5895052172016293292, guid: 1c78787ba210b6f479f890e20e05865b, type: 3}
   attackRangeSQR: 150
   cooldown: 2.5
+  moveCooldown: 4
 --- !u!65 &6554732915609060627
 BoxCollider:
   m_ObjectHideFlags: 0

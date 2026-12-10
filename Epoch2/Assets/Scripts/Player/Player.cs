@@ -185,7 +185,8 @@ public class Player : MonoBehaviour
             lockOnSQRDistance = SQRDistance;
             lockOnTarget = target;
             lockOnTime = Time.time;
-            lockOnTransform.position = target.transform.position+new Vector3(0,0,-0.3f);
+            Vector3 cameraDelta = target.transform.position-transform.position;
+            lockOnTransform.position = target.transform.position-(cameraDelta.normalized*0.6f);
             lockOnTransform.gameObject.SetActive(true);
             return true;
         }
