@@ -181,6 +181,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   currentSpawned: []
   spawnOrder:
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 2667896736949606481, guid: 6f3cc2fac7cd7b74599d201416821c80, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
+  - {fileID: 3283132062936029976, guid: 0e0355526ff8de24290594d0b09d3f53, type: 3}
   - {fileID: 2667896736949606481, guid: 6f3cc2fac7cd7b74599d201416821c80, type: 3}
   spawnCap: 10
   spawnDelay: 1

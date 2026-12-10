@@ -20,16 +20,17 @@ public class FloaterEnemy : Enemy
     protected override void FixedUpdate() {
         if (GameManager.Singleton.gameState != GameState.Running) return;
         base.FixedUpdate();
+        TryNewPosition();
 
         if (transform.position.z > 5) {
             transform.position += velocity * Time.fixedDeltaTime; 
         }
 
-        Vector2 currentPosition = Vector2.Lerp(beforeGoalPosition,goalPosition, Mathf.Min(1,Time.time-lastMoveTime));
+        //move to random place on screen
+        Vector2 currentPosition = Vector2.Lerp(beforeGoalPosition,goalPosition, Mathf.Min(1,(Time.time-lastMoveTime)/2));
         transform.position = new Vector3(currentPosition.x, currentPosition.y, transform.position.z);
 
         TryShoot();
-        TryNewPosition();
     }
 
     bool TryShoot() {

@@ -109,7 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloaterEnemy
   canLockOn: 1
   health: 10
-  velocity: {x: 0, y: 0, z: -3}
+  velocity: {x: 0, y: 0, z: -1}
   projectile: {fileID: 5895052172016293292, guid: 1c78787ba210b6f479f890e20e05865b, type: 3}
   attackRangeSQR: 150
   cooldown: 2.5
