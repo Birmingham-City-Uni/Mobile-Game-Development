@@ -4,6 +4,7 @@ using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
+// This Script handles the dots currency, which allows players to buy round temporary upgrades!
 public class DotsManager : MonoBehaviour
 {
 
@@ -13,16 +14,9 @@ public class DotsManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI DotsUI;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         DisplayDots();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     // This function calculates the dots to be awarded to the player based off the predetermined outcome

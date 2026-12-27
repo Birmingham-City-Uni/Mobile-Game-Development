@@ -40,6 +40,7 @@ public class RoundManager : MonoBehaviour
 
     }
 
+    // This script takes the predetermined roll and calculates everything the round needs such as how many rolls left, how many sixes theyve rolled and if it should be a new round or not!
     public void ProcessRoll(int Result)
     {
         if (RollsUsed == CurrentRound.MaxRolls)
@@ -89,4 +90,6 @@ public class RoundManager : MonoBehaviour
         RollsRemaining += 2;
         RollsUI.text = RollsRemaining.ToString();
     }
+
+ 
 }
