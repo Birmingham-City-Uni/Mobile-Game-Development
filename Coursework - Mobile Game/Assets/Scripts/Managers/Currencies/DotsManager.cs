@@ -1,7 +1,4 @@
-using System;
 using TMPro;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 // This Script handles the dots currency, which allows players to buy round temporary upgrades!

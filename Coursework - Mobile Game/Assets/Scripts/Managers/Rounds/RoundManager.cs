@@ -16,6 +16,8 @@ public class RoundManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI SixesUI;
     [SerializeField] TextMeshProUGUI TierRoundText;
     [SerializeField] RoundUpgradeManager RoundUpgradeManager;
+    [SerializeField] TierUpgradeManager TierUpgradeManager;
+    [SerializeField] CoinsManager CoinsManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -66,6 +68,8 @@ public class RoundManager : MonoBehaviour
 
         if (SixesRolled >= CurrentRound.TargetSixes)
         {
+            CoinsManager.AddCoins(CurrentRound.CoinsRewarded);
+
             CurrentRoundIndex++;
 
             if (CurrentRoundIndex >= Tier1Rounds.Length)
