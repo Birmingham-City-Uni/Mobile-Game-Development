@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TierUpgradeManager : MonoBehaviour
 {
-    [SerializeField] DotsManager DotsManager;
+    [SerializeField] CoinsManager CoinsManager;
     [SerializeField] RoundManager RoundManager;
     [SerializeField] RoundUpgradeManager RoundUpgradeManager;
 
@@ -43,6 +43,7 @@ public class TierUpgradeManager : MonoBehaviour
     public int AdditionalLuckCost = 50;
     float AdditionalLuckCostMultiplier = 1.50f;
     public TextMeshProUGUI AdditionalLuckCostUI;
+    float SixChance;
 
 
     [Header("Coin Purse")]
@@ -95,18 +96,122 @@ public class TierUpgradeManager : MonoBehaviour
     private void Awake()
     {
         UpdateUpgradeUI();
+        SixChance = RoundUpgradeManager.SixChance;
     }
 
     public void QuickHands()
     {
-        if (DotsManager.Dots >= RollSpeedCost)
+        if (CoinsManager.Coins >= RollSpeedCost)
         {
             RollSpeedPercentage += RollSpeedIncrease;
 
-            DotsManager.SubtractDots(RollSpeedCost);
-            DotsManager.DisplayDots();
+            CoinsManager.SubtractCoins(RollSpeedCost);
 
             RollSpeedCost = Mathf.RoundToInt(RollSpeedCost * RollSpeedCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void HeadStart()
+    {
+        if (CoinsManager.Coins >= StartingDotsCost)
+        {
+            StartingDots += StartingDotsIncrease;
+
+            CoinsManager.SubtractCoins(StartingDotsCost);
+
+            StartingDotsCost = Mathf.RoundToInt(StartingDotsCost * StartingDotsCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void DeepPockets()
+    {
+        if (CoinsManager.Coins >= AdditionalRollBudgetCost)
+        {
+            AdditionalRollBudget += AdditionalRollBudgetIncrease;
+
+            CoinsManager.SubtractCoins(AdditionalRollBudgetCost);
+
+            AdditionalRollBudgetCost = Mathf.RoundToInt(AdditionalRollBudgetCost * AdditionalRollBudgetCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void LuckyCharm()
+    {
+        if (CoinsManager.Coins >= AdditionalLuckCost)
+        {
+            AdditionalLuck += AdditionalLuckIncrease;
+
+            CoinsManager.SubtractCoins(AdditionalLuckCost);
+
+            AdditionalLuckCost = Mathf.RoundToInt(AdditionalLuckCost * AdditionalLuckCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void CoinPurse()
+    {
+        if (CoinsManager.Coins >= GoldIncreaseCost)
+        {
+            GoldIncreasePercentage += GoldIncrease;
+
+            CoinsManager.SubtractCoins(GoldIncreaseCost);
+
+            GoldIncreaseCost = Mathf.RoundToInt(GoldIncreaseCost * GoldIncreaseCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void AutoRoller()
+    {
+        if (CoinsManager.Coins >= AutoRollerCost)
+        {
+            AutoRollerSpeed += AutoRollerIncrease;
+
+            CoinsManager.SubtractCoins(AutoRollerCost);
+
+            AutoRollerCost = Mathf.RoundToInt(AutoRollerCost * AutoRollerCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void Haggler()
+    {
+        if (CoinsManager.Coins >= RoundShopDiscountCost)
+        {
+            RoundShopDiscount += RoundShopDiscountIncrease;
+
+            CoinsManager.SubtractCoins(RoundShopDiscountCost);
+
+            RoundShopDiscountCost = Mathf.RoundToInt(RoundShopDiscountCost * RoundShopDiscountCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void FinalStretch()
+    {
+        if (CoinsManager.Coins >= FinalStretchCost)
+        {
+            FinalStretchLuck += FinalStretchIncrease;
+
+            CoinsManager.SubtractCoins(FinalStretchCost);
+
+            FinalStretchCost = Mathf.RoundToInt(FinalStretchCost * FinalStretchCostMultiplier);
+            UpdateUpgradeUI();
+        }
+    }
+
+    public void SecondChance()
+    {
+        if (CoinsManager.Coins >= PercentageDotsCarriedOverCost)
+        {
+            PercentageDotsCarriedOver += PercentageDotsCarriedOverIncrease;
+
+            CoinsManager.SubtractCoins(PercentageDotsCarriedOverCost);
+
+            PercentageDotsCarriedOverCost = Mathf.RoundToInt(PercentageDotsCarriedOverCost * PercentageDotsCarriedOverCostMultiplier);
             UpdateUpgradeUI();
         }
     }
@@ -124,19 +229,19 @@ public class TierUpgradeManager : MonoBehaviour
         RoundShopDiscount = 0;
         FinalStretchLuck = 0f;
         PercentageDotsCarriedOver = 50;
-        DotsManager.ResetDots();
+        CoinsManager.DisplayCoins();
         UpdateUpgradeUI();
     }
 
     public void UpdateUpgradeUI()
     {
-        RollSpeedPercentageUI.text = $"x{RollSpeedPercentage:F1}%";
+        RollSpeedPercentageUI.text = $"-{RollSpeedPercentage:F1}%";
         RollSpeedCostUI.text = $"£{RollSpeedCost}";
 
-        StartingDotsUI.text = $"x{StartingDots:F1}%";
+        StartingDotsUI.text = $"+{StartingDots:F1}";
         StartingDotsCostUI.text = $"£{StartingDotsCost}";
 
-        AdditionalRollBudgetUI.text = $"x{AdditionalRollBudget:F1}%";
+        AdditionalRollBudgetUI.text = $"+{AdditionalRollBudget:F1}";
         AdditionalRollBudgetCostUI.text = $"£{AdditionalRollBudgetCost}";
 
         AdditionalLuckUI.text = $"x{AdditionalLuck:F1}%";

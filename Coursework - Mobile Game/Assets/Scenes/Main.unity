@@ -2048,7 +2048,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 197705871}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: CoinPurse
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &197705871
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3439,7 +3451,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 391850973}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: AutoRoller
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &391850973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7649,7 +7673,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 800333984}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: SecondChance
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &800333984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8088,7 +8124,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 811884139}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: FinalStretch
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &811884139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9476,7 +9524,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 970533459}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: LuckyCharm
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &970533459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11830,7 +11890,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1228823867}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: QuickHands
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1228823867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13189,7 +13261,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1370410079}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: HeadStart
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1370410079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14598,7 +14682,7 @@ GameObject:
   - component: {fileID: 1588811300}
   - component: {fileID: 1588811297}
   - component: {fileID: 1588811298}
-  - component: {fileID: 1588811299}
+  - component: {fileID: 1588811301}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -14722,7 +14806,7 @@ MonoBehaviour:
   SixesUI: {fileID: 565192972}
   TierRoundText: {fileID: 538532568}
   RoundUpgradeManager: {fileID: 1588811298}
-  TierUpgradeManager: {fileID: 1588811299}
+  TierUpgradeManager: {fileID: 1588811301}
   CoinsManager: {fileID: 1588811300}
 --- !u!114 &1588811298
 MonoBehaviour:
@@ -14759,7 +14843,22 @@ MonoBehaviour:
   DotsBoostMultiplierUI: {fileID: 438227828}
   DotsBoostCost: 15
   DotsBoostCostUI: {fileID: 937626804}
---- !u!114 &1588811299
+--- !u!114 &1588811300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588811289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbf114fa72c8822448d8662498242137, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinsManager
+  Coins: 0
+  CoinMultiplier: 1
+  CoinsUI: {fileID: 1340810673}
+--- !u!114 &1588811301
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -14771,12 +14870,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8de7a4d7c9eaca74792fa494404ae3fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TierUpgradeManager
-  DotsManager: {fileID: 1588811296}
+  CoinsManager: {fileID: 1588811300}
   RoundManager: {fileID: 1588811297}
   RoundUpgradeManager: {fileID: 1588811298}
   RollSpeedPercentage: 0
   RollSpeedPercentageUI: {fileID: 695604431}
-  RollSpeedCost: 40
+  RollSpeedCost: 10
   RollSpeedCostUI: {fileID: 447432985}
   StartingDots: 0
   StartingDotsUI: {fileID: 628176774}
@@ -14811,21 +14910,6 @@ MonoBehaviour:
   PercentageDotsCarriedOverUI: {fileID: 1037224522}
   PercentageDotsCarriedOverCost: 30
   PercentageDotsCarriedOverCostUI: {fileID: 1044089495}
---- !u!114 &1588811300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1588811289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbf114fa72c8822448d8662498242137, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoinsManager
-  Coins: 0
-  CoinMultiplier: 1
-  CoinsUI: {fileID: 1340810673}
 --- !u!1 &1589267433
 GameObject:
   m_ObjectHideFlags: 0
@@ -15662,7 +15746,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1662746319}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: DeepPockets
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1662746319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19228,7 +19324,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2086142727}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1588811301}
+        m_TargetAssemblyTypeName: TierUpgradeManager, Assembly-CSharp
+        m_MethodName: Haggler
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2086142727
 MonoBehaviour:
   m_ObjectHideFlags: 0
